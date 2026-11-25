@@ -2474,7 +2474,7 @@
         "objID": "6fca4240-0df9-4bdb-bacf-d2b562696342",
         "name": "manual_edit_locked",
         "type": "boolean",
-        "defaultValue": "true",
+        "defaultValue": "false",
         "persistent": false,
         "native": false
       },
@@ -51575,13 +51575,6 @@
           "input": "@seqin"
         },
         {
-          "objID": "183a2daa-82f0-45f6-bbbf-0e0d417d9801",
-          "source": "bc550f5b-160d-41a4-ba92-538463e03751",
-          "output": "PRESSED",
-          "target": "20a64b5f-c449-4f77-8203-6cf301bd5ec1",
-          "input": "@seqin"
-        },
-        {
           "objID": "0dd9e41c-20df-43fd-90f3-4e2c850e2594",
           "source": "20a64b5f-c449-4f77-8203-6cf301bd5ec1",
           "output": "@seqout",
@@ -51593,6 +51586,13 @@
           "source": "9b0bfa79-ad2e-46da-86fe-cb5a0132ade3",
           "output": "PRESSED",
           "target": "928aa515-04d6-4167-8f15-8d15069b9654",
+          "input": "@seqin"
+        },
+        {
+          "objID": "b769e7c4-21fd-4292-ed99-c964da4a2d00",
+          "source": "bc550f5b-160d-41a4-ba92-538463e03751",
+          "output": "PRESSED",
+          "target": "20a64b5f-c449-4f77-8203-6cf301bd5ec1",
           "input": "@seqin"
         }
       ],

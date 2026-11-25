@@ -64,6 +64,7 @@ char s_auto_stop_detail_text[96] = {};
 char s_auto_stop_zero_text[96] = {};
 uint32_t s_auto_stop_acknowledged_sequence = 0;
 uint32_t s_auto_stop_presented_sequence = 0;
+uint32_t s_auto_stop_fault_presented_sequence = 0;
 char s_motor_state_text[DAJILOG_MOTOR_CHANNEL_COUNT][24] = {};
 char s_motor_speed_text[DAJILOG_MOTOR_CHANNEL_COUNT][24] = {};
 char s_motor_target_text[DAJILOG_MOTOR_CHANNEL_COUNT][24] = {};
@@ -358,6 +359,10 @@ void render_dashboard(const dajilog_dashboard_snapshot_t &snapshot)
 {
     /* [D-001] UI는 System Task가 보존한 자동 정지 원인과 출력 확인만 표시한다. */
     if (snapshot.auto_stop_notice_sequence != 0U) {
+        const bool stop_unconfirmed = !snapshot.auto_stop_zero_confirmed &&
+            snapshot.operation_state == DAJILOG_OPERATION_FAULT;
+        const bool new_stop_fault = stop_unconfirmed &&
+            s_auto_stop_fault_presented_sequence != snapshot.auto_stop_notice_sequence;
         set_string(FLOW_GLOBAL_VARIABLE_AUTO_STOP_REASON_TEXT,
                    s_auto_stop_reason_text, sizeof(s_auto_stop_reason_text),
                    STRING_ID_DASHBOARD_BASE + 8,
@@ -367,25 +372,27 @@ void render_dashboard(const dajilog_dashboard_snapshot_t &snapshot)
                    STRING_ID_DASHBOARD_BASE + 9,
                    snapshot.auto_stop_zero_confirmed
                        ? "출력이 정지되었습니다. 원인을 확인한 뒤 다시 시작하세요."
-                       : "출력 정지를 확인하는 중입니다.");
+                       : stop_unconfirmed ? "모터 전원과 출력을 확인하세요."
+                                          : "출력 정지를 확인하는 중입니다.");
         set_string(FLOW_GLOBAL_VARIABLE_AUTO_STOP_ZERO_CONFIRM_TEXT,
                    s_auto_stop_zero_text, sizeof(s_auto_stop_zero_text),
                    STRING_ID_DASHBOARD_BASE + 10,
                    snapshot.auto_stop_zero_confirmed
-                       ? "모터 출력 0V 확인" : "모터 출력 0V 확인 대기");
+                       ? "모터 출력 0V 확인"
+                       : stop_unconfirmed ? "모터 정지 미확인" : "모터 출력 0V 확인 대기");
         eez::flow::setGlobalVariable(
             FLOW_GLOBAL_VARIABLE_AUTO_STOP_NOTICE_SEQUENCE,
             eez::IntegerValue(static_cast<int32_t>(snapshot.auto_stop_notice_sequence)));
         eez::flow::setGlobalVariable(
             FLOW_GLOBAL_VARIABLE_AUTO_STOP_NOTICE_UNCONFIRMED,
-            eez::BooleanValue(!snapshot.auto_stop_zero_confirmed &&
-                              snapshot.operation_state == DAJILOG_OPERATION_FAULT));
-        if (s_auto_stop_presented_sequence != snapshot.auto_stop_notice_sequence) {
+            eez::BooleanValue(stop_unconfirmed));
+        if (s_auto_stop_presented_sequence != snapshot.auto_stop_notice_sequence || new_stop_fault) {
+            if (new_stop_fault) s_auto_stop_fault_presented_sequence = snapshot.auto_stop_notice_sequence;
             s_auto_stop_presented_sequence = snapshot.auto_stop_notice_sequence;
             eez::flow::setGlobalVariable(
                 FLOW_GLOBAL_VARIABLE_AUTO_STOP_NOTICE_VISIBLE,
                 eez::BooleanValue(
-                    snapshot.auto_stop_notice_sequence != s_auto_stop_acknowledged_sequence));
+                    new_stop_fault || snapshot.auto_stop_notice_sequence != s_auto_stop_acknowledged_sequence));
         }
     }
     set_string(FLOW_GLOBAL_VARIABLE_OPERATION_STATE_TEXT,
@@ -3019,8 +3026,14 @@ void render_calibration_selection(void)
     }
     s_calibration_channel = channel;
 
-    s_calibration_candidate_count = dajilog_calibration_catalog_list(
-        channel, "", "", s_calibration_candidates, DAJILOG_CALIBRATION_MAX_PROFILES);
+    dajilog_product_settings_snapshot_t draft = {};
+    const bool have_draft = dajilog_system_core_get_settings_draft(&draft) == ESP_OK;
+    const size_t zone_index = static_cast<size_t>(s_selected_zone);
+    const char *product = draft.selected_product_codes[zone_index];
+    const char *lot = draft.zones[zone_index].lot;
+    s_calibration_candidate_count = have_draft && product[0] ?
+        dajilog_calibration_catalog_list(
+            channel, product, lot, s_calibration_candidates, DAJILOG_CALIBRATION_MAX_PROFILES) : 0U;
     if (s_calibration_candidate_count > DAJILOG_CALIBRATION_MAX_PROFILES)
         s_calibration_candidate_count = DAJILOG_CALIBRATION_MAX_PROFILES;
     if (s_calibration_candidate_index >= s_calibration_candidate_count)
@@ -3066,7 +3079,10 @@ void render_calibration_selection(void)
         }
     }
     if (total_count == 0U)
-        std::snprintf(list_text, sizeof(list_text), "등록된 배출량표가 없습니다");
+        std::snprintf(list_text, sizeof(list_text), "%s",
+                      !have_draft ? "설정 조회 실패" :
+                      !product[0] ? "처방에서 제품을 먼저 선택하세요" :
+                                    "선택 제품·Lot·채널에 맞는 표가 없습니다");
     if (objects.calibration_candidate_list && objects.calibration_list_state) {
         if (objects.calibration_list_columns)
             lv_label_set_text(objects.calibration_list_columns,
@@ -3086,10 +3102,8 @@ void render_calibration_selection(void)
     const size_t count = s_calibration_candidate_count;
     if (count != 0U) candidate = s_calibration_candidates[s_calibration_candidate_index];
 
-    dajilog_product_settings_snapshot_t draft = {};
     dajilog_product_settings_snapshot_t saved = {};
     dajilog_product_settings_snapshot_t applied = {};
-    const bool have_draft = dajilog_system_core_get_settings_draft(&draft) == ESP_OK;
     const bool have_saved = dajilog_system_core_get_settings_saved(&saved) == ESP_OK && saved.saved_revision != 0U;
     const bool have_applied = dajilog_system_core_get_settings_applied(&applied) == ESP_OK;
     const size_t channel_index = (size_t)(channel - 'A');

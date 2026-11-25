@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 /**
  * @file dajilog_product_settings.c
  * @brief 7B 제품 설정의 RAM Draft, Saved/Applied, Bxx 목록 및 NVS 저장소.
@@ -1051,6 +1053,16 @@ esp_err_t dajilog_product_settings_stage_prescription_products(
     }
     xSemaphoreTake(s_lock, portMAX_DELAY);
     s_prescription_draft = *settings;
+    /* 제품 또는 Lot이 바뀌면 해당 구역의 기존 표 선택을 해제한다. */
+    for (size_t zone = 0; zone < DAJILOG_SETTING_ZONE_COUNT; ++zone) {
+        const dajilog_product_entry_t *product = dajilog_product_catalog_find(codes[zone]);
+        const char *lot = product != NULL ? product->lot : "";
+        if (strcmp(s_product_draft[zone], codes[zone]) == 0 &&
+            strcmp(s_zone_draft[zone].lot, lot) == 0)
+            continue;
+        snprintf(s_zone_draft[zone].lot, sizeof(s_zone_draft[zone].lot), "%s", lot);
+        memset(&s_calibration_draft[zone * 2U], 0, 2U * sizeof(s_calibration_draft[0]));
+    }
     memcpy(s_product_draft, codes, sizeof(s_product_draft));
     s_dirty = true;
     ++s_draft_generation;

@@ -132,6 +132,8 @@ enum {
   AUTO_STOP_MOTOR_FEEDBACK = 0x3213U,
   AUTO_STOP_READBACK = 0x3214U,
   AUTO_STOP_CAN_BUS_OFF = 0x3215U,
+  AUTO_STOP_LOW_SPEED = 0x3216U,
+  AUTO_STOP_BELOW_TABLE = 0x3217U,
 };
 
 /** @brief [Dashboard D-001] 자동 정지의 최초 원인을 UI Snapshot에 보존한다. */
@@ -1132,6 +1134,7 @@ static void system_task(void* context) {
 
   core_message_t message;
   for (;;) {
+    const uint32_t stop_notice_before = s_snapshot.auto_stop_notice_sequence;
     bool stop = __atomic_exchange_n(&s_stop_requested, false, __ATOMIC_SEQ_CST);
     if (s_test_active && esp_timer_get_time() >= s_test_deadline) stop = true;
     bool auto_failed = false;
@@ -1189,7 +1192,8 @@ static void system_task(void* context) {
         auto_failed = !signal_ok;
         if (!signal_ok)
           record_auto_stop(AUTO_STOP_SPEED, "수동 운전 속도·방향 신호 오류");
-        else ESP_LOGI(TAG, "MANUAL normal stop: speed below 0.5 km/h; new RUN required");
+        else
+          record_auto_stop(AUTO_STOP_LOW_SPEED, "저속 정지: 0.5 km/h 미만");
       }
     }
     /* D-011: 0V 확인 뒤의 정상 정차만 출발 대기로 유지한다. */
@@ -1253,7 +1257,10 @@ static void system_task(void* context) {
             s_vehicle_last_us != 0 && now - s_vehicle_last_us <= 500000;
         auto_failed = !normal_stop;
         if (normal_stop) {
-          ESP_LOGI(TAG, "AUTO normal stop: speed below 0.5 km/h; new RUN required");
+          if (s_snapshot.vehicle.speed_kmh < 0.5f)
+            record_auto_stop(AUTO_STOP_LOW_SPEED, "저속 정지: 0.5 km/h 미만");
+          else
+            record_auto_stop(AUTO_STOP_BELOW_TABLE, "목표 시비량이 배출량표 최소값 미만");
         } else if (s_snapshot.vehicle.reverse)
           record_auto_stop(AUTO_STOP_REVERSE, "후진 감지: 자동 정지");
         else if (!s_snapshot.vehicle.online || s_snapshot.vehicle.speed_kmh < 0.5f ||
@@ -1326,7 +1333,9 @@ static void system_task(void* context) {
       if (active && !channel_ready(i)) {
         if (s_auto_active && !auto_failed) {
           auto_failed = true;
-          record_auto_stop(AUTO_STOP_MOTOR_FEEDBACK, "모터 상태 응답 오류: 자동 정지");
+          char reason[DAJILOG_ALARM_TEXT_CAPACITY];
+          snprintf(reason, sizeof(reason), "%c 채널 모터 상태 응답 오류", (int)('A' + i));
+          record_auto_stop(AUTO_STOP_MOTOR_FEEDBACK, reason);
         }
         stop = true;
       }
@@ -1375,7 +1384,9 @@ static void system_task(void* context) {
                      : -1LL);
         if (s_auto_active && !auto_failed) {
           auto_failed = true;
-          record_auto_stop(AUTO_STOP_READBACK, "모터 전압 응답 지연: 자동 정지");
+          char reason[DAJILOG_ALARM_TEXT_CAPACITY];
+          snprintf(reason, sizeof(reason), "%c 채널 모터 전압 응답 지연", (int)('A' + i));
+          record_auto_stop(AUTO_STOP_READBACK, reason);
         }
         stop = true;
       }
@@ -1409,9 +1420,10 @@ static void system_task(void* context) {
     }
     if (stop) {
       __atomic_add_fetch(&s_stop_epoch, 1, __ATOMIC_SEQ_CST);
+      const bool notice_pending = s_snapshot.auto_stop_notice_sequence != stop_notice_before;
       const core_message_t request = {.topic = DAJILOG_UI_CMD_STOP};
       process_command(&request);
-      if (auto_failed && !s_stop_pending_mask &&
+      if (notice_pending && !s_stop_pending_mask &&
           s_snapshot.operation_state == DAJILOG_OPERATION_READY) {
         xSemaphoreTake(s_snapshot_lock, portMAX_DELAY);
         s_snapshot.auto_stop_zero_confirmed = true;
