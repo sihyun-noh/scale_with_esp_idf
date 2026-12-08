@@ -25,6 +25,21 @@ idf_component_register(
     WHOLE_ARCHIVE
 )
 
+# 현장 검증 후보 번호는 검증본을 새로 묶을 때 올린다.
+set(DAJILOG_FW_RC "RC01")
+set(DAJILOG_FW_VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/dajilog_fw_version.h")
+add_custom_target(dajilog_fw_version_header ALL
+    COMMAND ${CMAKE_COMMAND}
+        "-DPROJECT_ROOT=${CMAKE_SOURCE_DIR}"
+        "-DOUTPUT=${DAJILOG_FW_VERSION_HEADER}"
+        "-DRC=${DAJILOG_FW_RC}"
+        -P "${CMAKE_CURRENT_LIST_DIR}/generate_fw_version.cmake"
+    BYPRODUCTS "${DAJILOG_FW_VERSION_HEADER}"
+    VERBATIM
+)
+add_dependencies(${COMPONENT_LIB} dajilog_fw_version_header)
+target_include_directories(${COMPONENT_LIB} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+
 if(CONFIG_DAJILOG_APP_EEZ_DEMO)
     set_source_files_properties(
         ${APP_SOURCES_CPP}

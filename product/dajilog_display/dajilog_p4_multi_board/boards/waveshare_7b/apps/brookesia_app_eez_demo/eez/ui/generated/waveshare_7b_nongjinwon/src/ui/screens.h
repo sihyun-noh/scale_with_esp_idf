@@ -278,7 +278,6 @@ typedef struct _objects_t {
     lv_obj_t *setting_detail_result_title;
     lv_obj_t *setting_detail_total_caption;
     lv_obj_t *setting_detail_total_value;
-    lv_obj_t *setting_detail_total_unit;
     lv_obj_t *setting_detail_result_divider;
     lv_obj_t *setting_detail_channel_1_card;
     lv_obj_t *setting_detail_channel_1_name;
@@ -328,6 +327,15 @@ typedef struct _objects_t {
     lv_obj_t *setting_detail_progress_value;
     lv_obj_t *setting_detail_estimated_rate_unit;
     lv_obj_t *setting_detail_estimate_state;
+    lv_obj_t *setting_detail_action_result_overlay;
+    lv_obj_t *setting_detail_action_result_panel;
+    lv_obj_t *setting_detail_action_result_title_success;
+    lv_obj_t *setting_detail_action_result_title_failure;
+    lv_obj_t *setting_detail_action_result_title_unknown;
+    lv_obj_t *setting_detail_action_result_message;
+    lv_obj_t *setting_detail_action_result_detail;
+    lv_obj_t *setting_detail_action_result_close_button;
+    lv_obj_t *setting_detail_action_result_close_label;
     lv_obj_t *setting_confirm_dialog;
     lv_obj_t *setting_confirm_title;
     lv_obj_t *setting_confirm_message;

@@ -2893,6 +2893,38 @@
         "defaultValue": "false",
         "persistent": false,
         "native": false
+      },
+      {
+        "objID": "f4ccde39-8f2b-48fd-8f82-6e94479592f4",
+        "name": "action_result_notice_sequence",
+        "type": "integer",
+        "defaultValue": "0",
+        "persistent": false,
+        "native": false
+      },
+      {
+        "objID": "48aef1e2-0dcf-4028-a6ef-40b92ff1a8e9",
+        "name": "action_result_ack_sequence",
+        "type": "integer",
+        "defaultValue": "0",
+        "persistent": false,
+        "native": false
+      },
+      {
+        "objID": "29036ebd-a468-422d-a8de-fa34ec84929f",
+        "name": "action_result_saved_revision_text",
+        "type": "string",
+        "defaultValue": "\"--\"",
+        "persistent": false,
+        "native": false
+      },
+      {
+        "objID": "02b1f429-047f-4697-ab96-df729d81d259",
+        "name": "fw_version",
+        "type": "string",
+        "size": null,
+        "defaultValue": "\"--\"",
+        "persistent": false
       }
     ],
     "structures": [],
@@ -4124,7 +4156,7 @@
               "left": 700,
               "top": 365,
               "width": 294,
-              "height": 36,
+              "height": 18,
               "customInputs": [],
               "customOutputs": [],
               "style": {
@@ -4164,8 +4196,8 @@
               },
               "group": "",
               "groupIndex": 0,
-              "text": "LOADING DISPENSING\nMODULE",
-              "textType": "literal",
+              "text": "fw_version",
+              "textType": "expression",
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": true
@@ -4263,7 +4295,7 @@
           "left": 1070,
           "top": 121,
           "width": 274,
-          "height": 123,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "actions": [
@@ -4315,7 +4347,7 @@
           "left": 1429,
           "top": 117,
           "width": 489,
-          "height": 369,
+          "height": 362,
           "customInputs": [],
           "customOutputs": [],
           "actions": [
@@ -4718,7 +4750,7 @@
           "left": 2180,
           "top": 100,
           "width": 280,
-          "height": 70,
+          "height": 69,
           "customInputs": [],
           "customOutputs": [],
           "actions": [
@@ -4757,7 +4789,7 @@
           "left": 2830,
           "top": 100,
           "width": 489,
-          "height": 387,
+          "height": 379,
           "customInputs": [],
           "customOutputs": [],
           "actions": [
@@ -5156,7 +5188,7 @@
           "left": 3480,
           "top": 100,
           "width": 280,
-          "height": 70,
+          "height": 69,
           "customInputs": [],
           "customOutputs": [],
           "actions": [
@@ -5195,7 +5227,7 @@
           "left": 4130,
           "top": 100,
           "width": 489,
-          "height": 387,
+          "height": 379,
           "customInputs": [],
           "customOutputs": [],
           "actions": [
@@ -11922,7 +11954,7 @@
                   "objID": "b397ae06-dcc8-4a3f-beaa-017c0d527f01",
                   "type": "LVGLPanelWidget",
                   "left": 112,
-                  "top": 82,
+                  "top": 30,
                   "width": 800,
                   "height": 436,
                   "customInputs": [],
@@ -12083,7 +12115,7 @@
                       "heightUnit": "px",
                       "children": [],
                       "widgetFlags": "",
-                      "hiddenFlag": "action_result_state != \"UNKNOWN\"",
+                      "hiddenFlag": "action_result_state != \"UNKNOWN\" && action_result_state != \"REVIEW\"",
                       "hiddenFlagType": "expression",
                       "clickableFlag": false,
                       "clickableFlagType": "literal",
@@ -12444,7 +12476,7 @@
                   "objID": "3569d0e4-ad14-4812-a1d7-ae45936124d6",
                   "type": "LVGLPanelWidget",
                   "left": 112,
-                  "top": 41,
+                  "top": 30,
                   "width": 800,
                   "height": 456,
                   "customInputs": [],
@@ -13128,7 +13160,7 @@
           "left": 1051,
           "top": 394,
           "width": 447,
-          "height": 253,
+          "height": 252,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -13237,7 +13269,7 @@
           "left": 1518,
           "top": 394,
           "width": 465,
-          "height": 253,
+          "height": 252,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -13456,7 +13488,7 @@
           "left": 834,
           "top": 956,
           "width": 226,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -15008,9 +15040,9 @@
             {
               "objID": "f1000210-0000-4000-8000-000000000210",
               "type": "LVGLLabelWidget",
-              "left": 680,
+              "left": 656,
               "top": 322,
-              "width": 300,
+              "width": 344,
               "height": 34,
               "customInputs": [],
               "customOutputs": [],
@@ -15835,7 +15867,7 @@
                   "objID": "430071af-5675-4351-aad8-e72fb3a96d39",
                   "type": "LVGLPanelWidget",
                   "left": 112,
-                  "top": 82,
+                  "top": 30,
                   "width": 800,
                   "height": 436,
                   "customInputs": [],
@@ -15996,7 +16028,7 @@
                       "heightUnit": "px",
                       "children": [],
                       "widgetFlags": "",
-                      "hiddenFlag": "action_result_state != \"UNKNOWN\"",
+                      "hiddenFlag": "action_result_state != \"UNKNOWN\" && action_result_state != \"REVIEW\"",
                       "hiddenFlagType": "expression",
                       "clickableFlag": false,
                       "clickableFlagType": "literal",
@@ -16385,7 +16417,7 @@
           "left": 1060,
           "top": 160,
           "width": 287,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -16402,7 +16434,7 @@
           "left": 1060,
           "top": 260,
           "width": 287,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -16446,7 +16478,7 @@
           "left": 1480,
           "top": 160,
           "width": 293,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -16490,7 +16522,7 @@
           "left": 1840,
           "top": 160,
           "width": 275,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -16522,7 +16554,7 @@
           "left": 1840,
           "top": 260,
           "width": 275,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -16554,7 +16586,7 @@
           "left": 1840,
           "top": 360,
           "width": 298,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -16640,7 +16672,7 @@
           "left": 1200,
           "top": 2200,
           "width": 226,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -17007,8 +17039,8 @@
             {
               "objID": "933c1df3-b9c6-49c8-a05e-bd79ebd79dc1",
               "type": "LVGLLabelWidget",
-              "left": 365,
-              "top": 16,
+              "left": 235,
+              "top": 15,
               "width": 330,
               "height": 34,
               "customInputs": [],
@@ -17063,8 +17095,8 @@
             {
               "objID": "9807355f-bde1-4204-bc4b-5a3a26324b87",
               "type": "LVGLLabelWidget",
-              "left": 782,
-              "top": 19,
+              "left": 530,
+              "top": 15,
               "width": 58,
               "height": 26,
               "customInputs": [],
@@ -17119,9 +17151,9 @@
             {
               "objID": "c7d6a2c8-9372-4631-b70c-e420444e30c5",
               "type": "LVGLLabelWidget",
-              "left": 840,
+              "left": 762,
               "top": 16,
-              "width": 160,
+              "width": 238,
               "height": 32,
               "customInputs": [],
               "customOutputs": [],
@@ -18195,7 +18227,7 @@
               "type": "LVGLLabelWidget",
               "left": 735,
               "top": 84,
-              "width": 178,
+              "width": 245,
               "height": 50,
               "customInputs": [],
               "customOutputs": [],
@@ -18245,62 +18277,6 @@
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
-            },
-            {
-              "objID": "c79cb778-e873-4aea-977d-b7b99e848b7b",
-              "type": "LVGLLabelWidget",
-              "left": 918,
-              "top": 101,
-              "width": 72,
-              "height": 24,
-              "customInputs": [],
-              "customOutputs": [],
-              "style": {
-                "objID": "315d7f06-499f-4852-ba4d-e0f4c911c250",
-                "useStyle": "default",
-                "conditionalStyles": [],
-                "childStyles": []
-              },
-              "timeline": [],
-              "eventHandlers": [],
-              "identifier": "setting_detail_total_unit",
-              "leftUnit": "px",
-              "topUnit": "px",
-              "widthUnit": "px",
-              "heightUnit": "px",
-              "children": [],
-              "widgetFlags": "CLICK_FOCUSABLE|GESTURE_BUBBLE|PRESS_LOCK|SNAPPABLE",
-              "hiddenFlag": false,
-              "hiddenFlagType": "literal",
-              "clickableFlag": false,
-              "clickableFlagType": "literal",
-              "checkedState": false,
-              "checkedStateType": "literal",
-              "disabledStateType": "literal",
-              "states": "",
-              "localStyles": {
-                "objID": "6c9d8610-bfcb-4486-93d0-8e9c0ab70b00",
-                "definition": {
-                  "MAIN": {
-                    "DEFAULT": {
-                      "text_font": "MaruBuri-Regular_KR16",
-                      "text_color": "#8fa0ae",
-                      "text_align": "LEFT",
-                      "pad_left": 0,
-                      "pad_right": 0,
-                      "pad_top": 0,
-                      "pad_bottom": 0
-                    }
-                  }
-                }
-              },
-              "group": "",
-              "groupIndex": 0,
-              "text": "kg/min",
-              "textType": "literal",
-              "longMode": "WRAP",
-              "recolor": false,
-              "useStaticText": true
             },
             {
               "objID": "6169ee7f-f2b0-45fc-8dbc-e14a6390058d",
@@ -18636,7 +18612,7 @@
               "objID": "22804e1b-277f-4caa-9cdc-74923b97e0df",
               "type": "LVGLLabelWidget",
               "left": 612,
-              "top": 216,
+              "top": 210,
               "width": 60,
               "height": 22,
               "customInputs": [],
@@ -18916,7 +18892,7 @@
               "objID": "5cba0e9d-9cc6-451c-a83e-381477aa1cd5",
               "type": "LVGLLabelWidget",
               "left": 635,
-              "top": 307,
+              "top": 301,
               "width": 23,
               "height": 22,
               "customInputs": [],
@@ -19249,7 +19225,7 @@
               "objID": "5a2d4e2e-f298-41af-9169-5733c36cab44",
               "type": "LVGLLabelWidget",
               "left": 902,
-              "top": 216,
+              "top": 210,
               "width": 60,
               "height": 22,
               "customInputs": [],
@@ -19529,7 +19505,7 @@
               "objID": "2be379f3-34c7-494c-b1b5-014bb1f0c2b5",
               "type": "LVGLLabelWidget",
               "left": 925,
-              "top": 307,
+              "top": 301,
               "width": 23,
               "height": 22,
               "customInputs": [],
@@ -20163,8 +20139,8 @@
             {
               "objID": "3a7d6a7e-2135-44ca-8622-bd6f8e4b7f34",
               "type": "LVGLLabelWidget",
-              "left": 410,
-              "top": 45,
+              "left": 280,
+              "top": 44,
               "width": 145,
               "height": 20,
               "customInputs": [],
@@ -20275,9 +20251,9 @@
             {
               "objID": "9b9bfcbf-ca43-4f1f-b636-47c1946ded6e",
               "type": "LVGLLabelWidget",
-              "left": 584,
-              "top": 47,
-              "width": 254,
+              "left": 530,
+              "top": 43,
+              "width": 345,
               "height": 22,
               "customInputs": [],
               "customOutputs": [],
@@ -21065,6 +21041,528 @@
               "longMode": "WRAP",
               "recolor": false,
               "useStaticText": false
+            },
+            {
+              "objID": "60196c51-c45d-40d0-8000-0a42b36cca09",
+              "type": "LVGLPanelWidget",
+              "left": 0,
+              "top": 0,
+              "width": 1024,
+              "height": 600,
+              "customInputs": [],
+              "customOutputs": [],
+              "style": {
+                "objID": "459cb983-4c12-4744-b4fd-6f8d382cc609",
+                "useStyle": "default",
+                "conditionalStyles": [],
+                "childStyles": []
+              },
+              "hiddenInEditor": true,
+              "timeline": [],
+              "eventHandlers": [],
+              "identifier": "setting_detail_action_result_overlay",
+              "leftUnit": "px",
+              "topUnit": "px",
+              "widthUnit": "px",
+              "heightUnit": "px",
+              "children": [
+                {
+                  "objID": "2ecb2a47-32f5-4d82-b5a0-a33f3d16294e",
+                  "type": "LVGLPanelWidget",
+                  "left": 112,
+                  "top": 30,
+                  "width": 800,
+                  "height": 436,
+                  "customInputs": [],
+                  "customOutputs": [],
+                  "style": {
+                    "objID": "0b687a35-3182-47d7-90a3-27f4a048dfe2",
+                    "useStyle": "default",
+                    "conditionalStyles": [],
+                    "childStyles": []
+                  },
+                  "hiddenInEditor": true,
+                  "timeline": [],
+                  "eventHandlers": [],
+                  "identifier": "setting_detail_action_result_panel",
+                  "leftUnit": "px",
+                  "topUnit": "px",
+                  "widthUnit": "px",
+                  "heightUnit": "px",
+                  "children": [
+                    {
+                      "objID": "dad20506-5d5c-434d-a0f9-fad0048c1fa7",
+                      "type": "LVGLLabelWidget",
+                      "left": 28,
+                      "top": 22,
+                      "width": 744,
+                      "height": 40,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "96b07c2d-9d12-4886-8c10-afe0a23c6bef",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": true,
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "setting_detail_action_result_title_success",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "",
+                      "hiddenFlag": "action_result_state != \"SUCCESS\"",
+                      "hiddenFlagType": "expression",
+                      "clickableFlag": false,
+                      "clickableFlagType": "literal",
+                      "checkedState": false,
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "c6b7d03f-e7c3-4cfe-86b1-1c41860d4d2b",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_font": "MaruBuri-Regular_KR28",
+                              "text_color": "#2ecc71",
+                              "text_align": "LEFT",
+                              "bg_opa": 0,
+                              "pad_left": 0,
+                              "pad_right": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "action_result_title_text",
+                      "textType": "expression",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": false
+                    },
+                    {
+                      "objID": "38de306e-39c1-4437-a826-eec199464d1a",
+                      "type": "LVGLLabelWidget",
+                      "left": 28,
+                      "top": 22,
+                      "width": 744,
+                      "height": 40,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "eb719dcf-d4c4-4348-ae65-9bebd4bbac3a",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": true,
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "setting_detail_action_result_title_failure",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "",
+                      "hiddenFlag": "action_result_state != \"FAILURE\"",
+                      "hiddenFlagType": "expression",
+                      "clickableFlag": false,
+                      "clickableFlagType": "literal",
+                      "checkedState": false,
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "d321a8c7-ed25-42f9-a7eb-f1d6a7f2668f",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_font": "MaruBuri-Regular_KR28",
+                              "text_color": "#ff6767",
+                              "text_align": "LEFT",
+                              "bg_opa": 0,
+                              "pad_left": 0,
+                              "pad_right": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "action_result_title_text",
+                      "textType": "expression",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": false
+                    },
+                    {
+                      "objID": "a1b8bcdb-e84e-4dca-baba-1a838f815013",
+                      "type": "LVGLLabelWidget",
+                      "left": 28,
+                      "top": 22,
+                      "width": 744,
+                      "height": 40,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "563e1820-2d2c-4657-8bf9-dc9da91f4943",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": true,
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "setting_detail_action_result_title_unknown",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "",
+                      "hiddenFlag": "action_result_state != \"UNKNOWN\" && action_result_state != \"REVIEW\"",
+                      "hiddenFlagType": "expression",
+                      "clickableFlag": false,
+                      "clickableFlagType": "literal",
+                      "checkedState": false,
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "05033da4-8566-4947-a329-4fdc99ea99d3",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_font": "MaruBuri-Regular_KR28",
+                              "text_color": "#f9b938",
+                              "text_align": "LEFT",
+                              "bg_opa": 0,
+                              "pad_left": 0,
+                              "pad_right": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "action_result_title_text",
+                      "textType": "expression",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": false
+                    },
+                    {
+                      "objID": "1b900c47-db93-4053-bce1-90176861d55b",
+                      "type": "LVGLLabelWidget",
+                      "left": 28,
+                      "top": 78,
+                      "width": 744,
+                      "height": 65,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "13764d5b-3694-4a0b-94de-d0a278fe69f2",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": true,
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "setting_detail_action_result_message",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "",
+                      "hiddenFlag": false,
+                      "hiddenFlagType": "literal",
+                      "clickableFlag": false,
+                      "clickableFlagType": "literal",
+                      "checkedState": false,
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "d462d6a9-cdcb-4a0a-834a-9eba423c0d05",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_font": "MaruBuri-Regular_KR20",
+                              "text_color": "#eef5fa",
+                              "text_align": "LEFT",
+                              "bg_opa": 0,
+                              "pad_left": 0,
+                              "pad_right": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "action_result_message_text",
+                      "textType": "expression",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": false
+                    },
+                    {
+                      "objID": "556d9a5c-c65e-4745-9bff-1594d11ded4f",
+                      "type": "LVGLLabelWidget",
+                      "left": 28,
+                      "top": 154,
+                      "width": 744,
+                      "height": 190,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "30340dc2-8256-4491-b9b2-d02aa4719a5b",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": true,
+                      "timeline": [],
+                      "eventHandlers": [],
+                      "identifier": "setting_detail_action_result_detail",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [],
+                      "widgetFlags": "",
+                      "hiddenFlag": false,
+                      "hiddenFlagType": "literal",
+                      "clickableFlag": false,
+                      "clickableFlagType": "literal",
+                      "checkedState": false,
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "aa42290e-45d8-4818-a6da-f45c0e208065",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "text_font": "MaruBuri-Regular_KR16",
+                              "text_color": "#b6c3cf",
+                              "text_align": "LEFT",
+                              "bg_opa": 0,
+                              "pad_left": 0,
+                              "pad_right": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0,
+                      "text": "\"Saved revision: \" + action_result_saved_revision_text + \"\\n\" + action_result_detail_text",
+                      "textType": "expression",
+                      "longMode": "WRAP",
+                      "recolor": false,
+                      "useStaticText": false
+                    },
+                    {
+                      "objID": "969a5b5c-f74d-47c7-9fa5-b3b416058884",
+                      "type": "LVGLButtonWidget",
+                      "left": 572,
+                      "top": 365,
+                      "width": 200,
+                      "height": 46,
+                      "customInputs": [],
+                      "customOutputs": [],
+                      "style": {
+                        "objID": "0e305b1e-d167-47c2-ad1c-a413c7ff288d",
+                        "useStyle": "default",
+                        "conditionalStyles": [],
+                        "childStyles": []
+                      },
+                      "hiddenInEditor": true,
+                      "timeline": [],
+                      "eventHandlers": [
+                        {
+                          "objID": "c9369ae7-4ab4-409f-a4aa-1ba6f3cd94dd",
+                          "eventName": "PRESSED",
+                          "handlerType": "flow",
+                          "userData": 0
+                        }
+                      ],
+                      "identifier": "setting_detail_action_result_close_button",
+                      "leftUnit": "px",
+                      "topUnit": "px",
+                      "widthUnit": "px",
+                      "heightUnit": "px",
+                      "children": [
+                        {
+                          "objID": "566f606b-2f3b-48ad-90af-a0be716f348c",
+                          "type": "LVGLLabelWidget",
+                          "left": 0,
+                          "top": 8,
+                          "width": 200,
+                          "height": 30,
+                          "customInputs": [],
+                          "customOutputs": [],
+                          "style": {
+                            "objID": "fe85cb1c-63b6-4fbb-bbb8-49383e680967",
+                            "useStyle": "default",
+                            "conditionalStyles": [],
+                            "childStyles": []
+                          },
+                          "hiddenInEditor": true,
+                          "timeline": [],
+                          "eventHandlers": [],
+                          "identifier": "setting_detail_action_result_close_label",
+                          "leftUnit": "px",
+                          "topUnit": "px",
+                          "widthUnit": "px",
+                          "heightUnit": "px",
+                          "children": [],
+                          "widgetFlags": "",
+                          "hiddenFlag": false,
+                          "hiddenFlagType": "literal",
+                          "clickableFlag": false,
+                          "clickableFlagType": "literal",
+                          "checkedState": false,
+                          "checkedStateType": "literal",
+                          "disabledStateType": "literal",
+                          "states": "",
+                          "localStyles": {
+                            "objID": "68dcfdf7-32e0-4e32-ac6b-fc57d570756a",
+                            "definition": {
+                              "MAIN": {
+                                "DEFAULT": {
+                                  "text_font": "MaruBuri-Regular_KR20",
+                                  "text_color": "#191506",
+                                  "text_align": "CENTER",
+                                  "bg_opa": 0,
+                                  "pad_left": 0,
+                                  "pad_right": 0,
+                                  "pad_top": 0,
+                                  "pad_bottom": 0
+                                }
+                              }
+                            }
+                          },
+                          "group": "",
+                          "groupIndex": 0,
+                          "text": "확인",
+                          "textType": "literal",
+                          "longMode": "WRAP",
+                          "recolor": false,
+                          "useStaticText": true
+                        }
+                      ],
+                      "widgetFlags": "PRESS_LOCK",
+                      "hiddenFlag": false,
+                      "hiddenFlagType": "literal",
+                      "clickableFlag": true,
+                      "clickableFlagType": "literal",
+                      "checkedState": false,
+                      "checkedStateType": "literal",
+                      "disabledStateType": "literal",
+                      "states": "",
+                      "localStyles": {
+                        "objID": "f92af666-d883-48ea-b11b-18581ba113e1",
+                        "definition": {
+                          "MAIN": {
+                            "DEFAULT": {
+                              "bg_color": "#f9b938",
+                              "bg_opa": 255,
+                              "border_width": 0,
+                              "radius": 8,
+                              "pad_left": 0,
+                              "pad_right": 0,
+                              "pad_top": 0,
+                              "pad_bottom": 0
+                            },
+                            "PRESSED": {
+                              "bg_color": "#d89a16"
+                            }
+                          }
+                        }
+                      },
+                      "group": "",
+                      "groupIndex": 0
+                    }
+                  ],
+                  "widgetFlags": "PRESS_LOCK",
+                  "hiddenFlag": false,
+                  "hiddenFlagType": "literal",
+                  "clickableFlag": true,
+                  "clickableFlagType": "literal",
+                  "checkedState": false,
+                  "checkedStateType": "literal",
+                  "disabledStateType": "literal",
+                  "states": "",
+                  "localStyles": {
+                    "objID": "9863d98d-51e0-4a61-bbeb-3c169a5fcc44",
+                    "definition": {
+                      "MAIN": {
+                        "DEFAULT": {
+                          "bg_color": "#111922",
+                          "bg_opa": 255,
+                          "border_color": "#293540",
+                          "border_width": 1,
+                          "radius": 10,
+                          "pad_left": 0,
+                          "pad_right": 0,
+                          "pad_top": 0,
+                          "pad_bottom": 0
+                        }
+                      }
+                    }
+                  },
+                  "group": "",
+                  "groupIndex": 0
+                }
+              ],
+              "widgetFlags": "PRESS_LOCK",
+              "hiddenFlag": "!action_result_visible",
+              "hiddenFlagType": "expression",
+              "clickableFlag": true,
+              "clickableFlagType": "literal",
+              "checkedState": false,
+              "checkedStateType": "literal",
+              "disabledStateType": "literal",
+              "states": "",
+              "localStyles": {
+                "objID": "de967510-deb0-4681-afce-08c4225efe7a",
+                "definition": {
+                  "MAIN": {
+                    "DEFAULT": {
+                      "bg_color": "#03090f",
+                      "bg_opa": 220,
+                      "border_color": "#293540",
+                      "border_width": 0,
+                      "radius": 0,
+                      "pad_left": 0,
+                      "pad_right": 0,
+                      "pad_top": 0,
+                      "pad_bottom": 0
+                    }
+                  }
+                }
+              },
+              "group": "",
+              "groupIndex": 0
             }
           ],
           "widgetFlags": "CLICKABLE|PRESS_LOCK|CLICK_FOCUSABLE|GESTURE_BUBBLE|SNAPPABLE",
@@ -21121,10 +21619,10 @@
         {
           "objID": "96d6b238-186c-4cf4-875a-01a9f20491b4",
           "type": "SetVariableActionComponent",
-          "left": -485,
-          "top": 656,
+          "left": 849,
+          "top": -283,
           "width": 465,
-          "height": 231,
+          "height": 230,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -21178,8 +21676,8 @@
         {
           "objID": "cad86690-eb5f-4159-97f3-6aa6cc3baead",
           "type": "LVGLActionComponent",
-          "left": 30,
-          "top": 656,
+          "left": 1364,
+          "top": -283,
           "width": 415,
           "height": 52,
           "customInputs": [],
@@ -21204,8 +21702,8 @@
         {
           "objID": "8b24d87b-665c-41fd-b88f-cc1e361dea36",
           "type": "SetVariableActionComponent",
-          "left": 574,
-          "top": 656,
+          "left": 977,
+          "top": 665,
           "width": 528,
           "height": 78,
           "customInputs": [],
@@ -21226,8 +21724,8 @@
         {
           "objID": "1c6a7fa4-eec3-49c0-a92f-567cba9d049c",
           "type": "LVGLActionComponent",
-          "left": 1173,
-          "top": 656,
+          "left": 1547,
+          "top": 665,
           "width": 433,
           "height": 52,
           "customInputs": [],
@@ -21296,6 +21794,28 @@
               "useStackType": "literal"
             }
           ]
+        },
+        {
+          "objID": "1685c074-63ed-4880-b201-5f464ea081ec",
+          "type": "SetVariableActionComponent",
+          "left": 1100,
+          "top": 1100,
+          "width": 404,
+          "height": 78,
+          "customInputs": [],
+          "customOutputs": [],
+          "entries": [
+            {
+              "objID": "b2c701bf-cec6-4c27-ae2e-81a1d24589e0",
+              "variable": "action_result_ack_sequence",
+              "value": "action_result_notice_sequence"
+            },
+            {
+              "objID": "8f521e6a-52ba-492c-9d14-cb53d5844ad9",
+              "variable": "action_result_visible",
+              "value": "false"
+            }
+          ]
         }
       ],
       "connectionLines": [
@@ -21346,6 +21866,13 @@
           "source": "c27332da-8fa1-485c-b8e9-4c0397986bdc",
           "output": "PRESSED",
           "target": "96d6b238-186c-4cf4-875a-01a9f20491b4",
+          "input": "@seqin"
+        },
+        {
+          "objID": "63105c18-6324-40e0-b40e-e4540ca39771",
+          "source": "969a5b5c-f74d-47c7-9fa5-b3b416058884",
+          "output": "PRESSED",
+          "target": "1685c074-63ed-4880-b201-5f464ea081ec",
           "input": "@seqin"
         }
       ],
@@ -22613,7 +23140,7 @@
           "left": 1120,
           "top": 120,
           "width": 932,
-          "height": 209,
+          "height": 208,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -23375,7 +23902,7 @@
           "left": 1120,
           "top": 120,
           "width": 932,
-          "height": 209,
+          "height": 208,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -26034,7 +26561,7 @@
           "type": "LVGLActionComponent",
           "left": 20,
           "top": -134,
-          "width": 427,
+          "width": 415,
           "height": 52,
           "customInputs": [],
           "customOutputs": [],
@@ -26042,7 +26569,7 @@
             {
               "objID": "36c6c0f0-9bd0-4e36-af3e-88077d1157bd",
               "action": "changeScreen",
-              "screen": "SettingDetail",
+              "screen": "SettingEdit",
               "screenType": "literal",
               "fadeMode": "FADE_IN",
               "fadeModeType": "literal",
@@ -29057,8 +29584,8 @@
           "type": "SetVariableActionComponent",
           "left": 1143,
           "top": 51,
-          "width": 349,
-          "height": 122,
+          "width": 348,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -29116,7 +29643,7 @@
           "left": 1143,
           "top": 189,
           "width": 367,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -29174,7 +29701,7 @@
           "left": 1149,
           "top": 319,
           "width": 342,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -29232,7 +29759,7 @@
           "left": 1143,
           "top": 457,
           "width": 398,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -29290,7 +29817,7 @@
           "left": 1143,
           "top": 600,
           "width": 355,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -29348,7 +29875,7 @@
           "left": 1143,
           "top": 736,
           "width": 398,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -29704,7 +30231,7 @@
               "objID": "f4000020-0000-4000-8000-000000000020",
               "type": "LVGLPanelWidget",
               "left": 172,
-              "top": 31,
+              "top": 30,
               "width": 680,
               "height": 471,
               "customInputs": [],
@@ -33527,7 +34054,7 @@
                   "objID": "18f5bb86-81eb-41c3-8d24-2b3e39c3119e",
                   "type": "LVGLPanelWidget",
                   "left": 112,
-                  "top": 82,
+                  "top": 30,
                   "width": 800,
                   "height": 436,
                   "customInputs": [],
@@ -33688,7 +34215,7 @@
                       "heightUnit": "px",
                       "children": [],
                       "widgetFlags": "",
-                      "hiddenFlag": "action_result_state != \"UNKNOWN\"",
+                      "hiddenFlag": "action_result_state != \"UNKNOWN\" && action_result_state != \"REVIEW\"",
                       "hiddenFlagType": "expression",
                       "clickableFlag": false,
                       "clickableFlagType": "literal",
@@ -34103,7 +34630,7 @@
           "left": 1060,
           "top": 451,
           "width": 484,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34187,7 +34714,7 @@
           "left": 10,
           "top": 666,
           "width": 428,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34245,7 +34772,7 @@
           "left": 10,
           "top": 790,
           "width": 447,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34303,7 +34830,7 @@
           "left": 10,
           "top": 914,
           "width": 465,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34361,7 +34888,7 @@
           "left": 10,
           "top": 1038,
           "width": 514,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34419,7 +34946,7 @@
           "left": 10,
           "top": 1162,
           "width": 533,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34503,7 +35030,7 @@
           "type": "SetVariableActionComponent",
           "left": 10,
           "top": 1348,
-          "width": 306,
+          "width": 305,
           "height": 100,
           "customInputs": [],
           "customOutputs": [],
@@ -34531,7 +35058,7 @@
           "left": 10,
           "top": 1472,
           "width": 447,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -34589,7 +35116,7 @@
           "left": 1200,
           "top": 2200,
           "width": 226,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -36793,7 +37320,14 @@
                     "childStyles": []
                   },
                   "timeline": [],
-                  "eventHandlers": [],
+                  "eventHandlers": [
+                    {
+                      "objID": "51ece9e5-2bdf-4e92-89c7-02e7a49808c3",
+                      "eventName": "PRESSED",
+                      "handlerType": "flow",
+                      "userData": 0
+                    }
+                  ],
                   "identifier": "ridge_temp_save",
                   "leftUnit": "px",
                   "topUnit": "px",
@@ -39568,7 +40102,7 @@
                   "objID": "ce63ddee-2f01-4685-baa9-b30d22948d4d",
                   "type": "LVGLPanelWidget",
                   "left": 112,
-                  "top": 82,
+                  "top": 30,
                   "width": 800,
                   "height": 436,
                   "customInputs": [],
@@ -39729,7 +40263,7 @@
                       "heightUnit": "px",
                       "children": [],
                       "widgetFlags": "",
-                      "hiddenFlag": "action_result_state != \"UNKNOWN\"",
+                      "hiddenFlag": "action_result_state != \"UNKNOWN\" && action_result_state != \"REVIEW\"",
                       "hiddenFlagType": "expression",
                       "clickableFlag": false,
                       "clickableFlagType": "literal",
@@ -40144,7 +40678,7 @@
           "left": 1060,
           "top": 397,
           "width": 392,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40202,7 +40736,7 @@
           "left": 1060,
           "top": 533,
           "width": 404,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40260,7 +40794,7 @@
           "left": 1054,
           "top": 680,
           "width": 416,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40318,7 +40852,7 @@
           "left": 0,
           "top": 629,
           "width": 465,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40376,7 +40910,7 @@
           "left": 0,
           "top": 775,
           "width": 312,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40408,7 +40942,7 @@
           "left": 0,
           "top": 890,
           "width": 355,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40439,7 +40973,7 @@
           "type": "SetVariableActionComponent",
           "left": 1060,
           "top": 940,
-          "width": 415,
+          "width": 414,
           "height": 78,
           "customInputs": [],
           "customOutputs": [],
@@ -40538,7 +41072,7 @@
           "left": 1060,
           "top": 1320,
           "width": 367,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40570,7 +41104,7 @@
           "left": 1060,
           "top": 1450,
           "width": 367,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40650,7 +41184,7 @@
           "left": 1520,
           "top": 1580,
           "width": 269,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40774,7 +41308,7 @@
           "left": 1430,
           "top": 1232,
           "width": 355,
-          "height": 144,
+          "height": 143,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40811,7 +41345,7 @@
           "left": 1430,
           "top": 1510,
           "width": 207,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40828,7 +41362,7 @@
           "left": 1430,
           "top": 1610,
           "width": 787,
-          "height": 122,
+          "height": 121,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -40912,7 +41446,7 @@
           "left": 1200,
           "top": 2200,
           "width": 226,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -41119,6 +41653,13 @@
           "source": "0917a65c-5566-4845-a6ee-64960e504630",
           "output": "PRESSED",
           "target": "dad4ad98-a670-4ee5-8be7-08f2c3284324",
+          "input": "@seqin"
+        },
+        {
+          "objID": "e85d6cbd-13b9-459c-99cb-263783cd35cf",
+          "source": "9e94bdb2-0a6e-4d65-fb57-111ad25126b2",
+          "output": "PRESSED",
+          "target": "56973baa-6f00-4dc4-fef1-d4a409939d05",
           "input": "@seqin"
         }
       ],
@@ -41765,7 +42306,7 @@
           "left": 1100,
           "top": 200,
           "width": 1860,
-          "height": 274,
+          "height": 273,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -42545,7 +43086,7 @@
           "left": 126,
           "top": 718,
           "width": 1854,
-          "height": 231,
+          "height": 230,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -50451,7 +50992,7 @@
           "left": 1100,
           "top": 160,
           "width": 256,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -51502,7 +52043,7 @@
           "left": 1100,
           "top": 260,
           "width": 207,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54351,7 +54892,7 @@
           "left": 1100,
           "top": 180,
           "width": 287,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54368,7 +54909,7 @@
           "left": 1100,
           "top": 260,
           "width": 287,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54384,8 +54925,8 @@
           "type": "SetVariableActionComponent",
           "left": 1100,
           "top": 340,
-          "width": 306,
-          "height": 57,
+          "width": 305,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54401,8 +54942,8 @@
           "type": "SetVariableActionComponent",
           "left": 1100,
           "top": 420,
-          "width": 306,
-          "height": 57,
+          "width": 305,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54418,8 +54959,8 @@
           "type": "SetVariableActionComponent",
           "left": 42,
           "top": 632,
-          "width": 220,
-          "height": 57,
+          "width": 219,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54462,7 +55003,7 @@
           "left": 1100,
           "top": 820,
           "width": 207,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54479,7 +55020,7 @@
           "left": 1100,
           "top": 900,
           "width": 269,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54496,7 +55037,7 @@
           "left": 1100,
           "top": 980,
           "width": 275,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54513,7 +55054,7 @@
           "left": 1100,
           "top": 1060,
           "width": 287,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [
@@ -54530,7 +55071,7 @@
           "left": 1100,
           "top": 1140,
           "width": 293,
-          "height": 57,
+          "height": 56,
           "customInputs": [],
           "customOutputs": [],
           "entries": [

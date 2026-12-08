@@ -19,6 +19,7 @@
 #include "dajilog_product_catalog.h"
 #include "dajilog_calibration_catalog.h"
 #include "dajilog_prescription_calculator.h"
+#include "dajilog_flow_calculator.h"
 #include "esp_log.h"
 #include "nvs.h"
 #include "freertos/FreeRTOS.h"
@@ -1244,6 +1245,7 @@ esp_err_t dajilog_product_settings_confirm(void)
     memcpy(codes, s_product_saved, sizeof(codes));
     const dajilog_ridge_settings_t ridge = s_ridge_draft;
     const dajilog_prescription_settings_t prescription = s_prescription_draft;
+    const dajilog_ridge_profiles_snapshot_t ridges = s_ridge_profiles;
     xSemaphoreGive(s_lock);
     if (!ready) return ESP_ERR_INVALID_STATE;
     for (size_t i = 0; i < DAJILOG_SETTING_ZONE_COUNT; ++i) {
@@ -1251,6 +1253,13 @@ esp_err_t dajilog_product_settings_confirm(void)
             zones[i].reference_speed_kmh <= 0.0f ||
             zones[i].rate_kg_per_10a <= 0.0f || codes[i][0] == '\0')
             return ESP_ERR_INVALID_STATE;
+    }
+    /* D-017: 저장은 허용하되 기준속도에서 표 범위 밖인 Saved는
+     * Applied로 확정하지 않는다. 실제 RUN에서는 현재 속도로 다시 검사한다. */
+    dajilog_flow_target_t targets[DAJILOG_SETTING_ZONE_COUNT] = {0};
+    for (size_t i = 0; i < DAJILOG_SETTING_ZONE_COUNT; ++i) {
+        if (dajilog_flow_calculate_preview(&ridges, &zones[i], &targets[i]) !=
+            DAJILOG_FLOW_CALC_OK) return ESP_ERR_INVALID_STATE;
     }
     for (size_t i = 0; i < DAJILOG_MOTOR_CHANNEL_COUNT; ++i) {
         const dajilog_calibration_binding_t *binding = &selected[i];
@@ -1263,6 +1272,14 @@ esp_err_t dajilog_product_settings_confirm(void)
             (zones[i / 2U].lot[0] != '\0' &&
              strcmp(table.product_lot, zones[i / 2U].lot) != 0))
             return ESP_ERR_INVALID_STATE;
+        const uint32_t goal = targets[i / 2U].channel_target_g_min[i % 2U];
+        if (goal == 0U || goal < table.min_discharge_g_min ||
+            goal > table.max_discharge_g_min) return ESP_ERR_INVALID_STATE;
+        uint16_t voltage = 0;
+        uint32_t expected = 0;
+        if (dajilog_calibration_catalog_preview_voltage((char)('A' + i),
+                binding->table_id, binding->revision, goal, &voltage,
+                &expected) != ESP_OK) return ESP_ERR_INVALID_STATE;
     }
     esp_err_t error = dajilog_setting_storage_nvs_load(
         &s_storage, PRODUCT_STORAGE_KEY, PRODUCT_STORAGE_SCHEMA_VERSION,

@@ -13,7 +13,7 @@
 objects_t objects;
 
 static const char *screen_names[] = { "StartupAnimation", "Dashboard", "DriverDetail", "SettingDetail", "SettingConfirm", "SettingNumberInput", "SettingTextInput", "SettingTable", "SettingEdit", "RunCountdown", "SystemSetting", "RidgeSetup", "NumericInput", "RidgeNumericInput", "CalibrationSelect", "RunReadiness", "PrescriptionMode", "ManualTarget" };
-static const char *object_names[] = { "startup_animation", "dashboard", "driver_detail", "setting_detail", "setting_confirm", "setting_number_input", "setting_text_input", "setting_table", "setting_edit", "run_countdown", "system_setting", "ridge_setup", "numeric_input", "ridge_numeric_input", "calibration_select", "run_readiness", "prescription_mode", "manual_target", "startup_top_accent", "startup_brand_label", "startup_subtitle_label", "startup_hopper_backdrop", "startup_hopper_image", "startup_particle_1", "startup_particle_2", "startup_particle_3", "startup_particle_4", "startup_particle_5", "startup_particle_6", "startup_particle_7", "startup_particle_8", "startup_particle_9", "startup_percent_0", "startup_percent_25", "startup_percent_50", "startup_percent_75", "startup_percent_100", "startup_dispensed_label", "startup_progress_track", "startup_progress_fill", "startup_status_label", "startup_module_label", "startup_footer_label", "dashboard_header", "dashboard_brand", "dashboard_title", "dashboard_operation_label", "operation_state_value", "dashboard_can_label", "can_online_value", "dashboard_motor_section_hint", "driver_1_card", "driver_1_number", "driver_1_name", "driver_1_state_value", "driver_1_channel_a_label", "driver_1_channel_b_label", "driver_1_channel_a_value", "driver_1_channel_a_unit", "driver_1_channel_b_value", "driver_1_channel_b_unit", "driver_1_progress_track", "driver_1_progress_fill", "driver_1_output_state_value", "setting_1_card", "setting_1_number", "surface_setting_name", "setting_1_state_value", "surface_setting_name_label", "surface_setting_target_label", "surface_setting_summary_value", "surface_setting_name_unit", "setting_1_target_value", "surface_setting_target_unit", "setting_1_progress_track", "setting_1_progress_fill", "surface_calibration_state_value", "driver_2_card", "driver_2_number", "driver_2_name", "driver_2_state_value", "driver_2_channel_c_label", "driver_2_channel_d_label", "driver_2_channel_c_value", "driver_2_channel_c_unit", "driver_2_channel_d_value", "driver_2_channel_d_unit", "driver_2_progress_track", "driver_2_progress_fill", "driver_2_output_state_value", "setting_2_card", "setting_2_number", "subsurface_setting_name", "setting_2_state_value", "subsurface_setting_name_label", "subsurface_setting_target_label", "subsurface_setting_summary_value", "subsurface_setting_name_unit", "setting_2_target_value", "subsurface_setting_target_unit", "setting_2_progress_track", "setting_2_progress_fill", "subsurface_calibration_state_value", "vehicle_speed_card", "vehicle_speed_title", "vehicle_speed_divider", "vehicle_speed_label", "vehicle_speed_value", "vehicle_speed_unit", "vehicle_target_speed_label", "vehicle_target_speed_value", "vehicle_speed_progress_track", "vehicle_speed_progress_fill", "vehicle_speed_signal_label", "vehicle_speed_signal_value", "dashboard_run_button", "dashboard_system_title", "work_mode_label", "work_mode_value", "recipe_name_label", "recipe_name_value", "dashboard_alert_card", "dashboard_stop_button", "dashboard_setting_caption", "dashboard_setting_label", "dashboard_setting_description", "dashboard_setting_arrow", "dashboard_setting_button_1", "dashboard_setting_top_label_3", "dashboard_setting_button_2", "dashboard_setting_top_label_4", "dashboard_setting_button_3", "dashboard_setting_top_label_6", "setting_1_preparation_caption", "setting_1_preparation_value", "setting_1_preparation_unit", "setting_1_estimated_accum_caption", "setting_1_estimated_accum_value", "setting_1_estimated_accum_unit", "setting_1_progress_caption", "setting_1_progress_value", "setting_1_progress_unit", "setting_2_preparation_caption", "setting_2_preparation_value", "setting_2_preparation_unit", "setting_2_estimated_accum_caption", "setting_2_estimated_accum_value", "setting_2_estimated_accum_unit", "setting_2_progress_caption", "setting_2_progress_value", "setting_2_progress_unit", "dashboard_action_result_overlay", "dashboard_action_result_panel", "dashboard_action_result_title_success", "dashboard_action_result_title_failure", "dashboard_action_result_title_unknown", "dashboard_action_result_message", "dashboard_action_result_detail", "dashboard_action_result_close_button", "dashboard_action_result_close_label", "auto_stop_notice_overlay", "auto_stop_notice_panel", "auto_stop_notice_title", "auto_stop_notice_fault_title", "auto_stop_notice_reason", "auto_stop_notice_detail", "auto_stop_notice_zero_status_card", "auto_stop_notice_zero_status", "auto_stop_notice_ack_hint", "auto_stop_notice_ack_button", "auto_stop_notice_ack_button_label", "driver_detail_backdrop", "driver_detail_panel", "driver_detail_mode_card", "driver_detail_output_card", "driver_detail_mode_divider", "driver_detail_output_divider", "driver_detail_mode_card_title", "driver_detail_channel_card_title", "driver_detail_mode_help", "driver_detail_title", "driver_detail_selected_value", "driver_detail_auto_mode_button", "driver_detail_auto_mode_label", "driver_detail_manual_mode_button", "driver_detail_manual_mode_label", "driver_detail_test_mode_button", "driver_detail_test_mode_label", "driver_detail_close_button", "driver_detail_close_label", "driver_detail_output_caption", "driver_detail_output_step_value", "driver_detail_output_step_unit", "driver_detail_output_slider", "driver_detail_range_hint", "driver_detail_target_summary", "driver_detail_voltage_summary", "driver_detail_trim_minus_button", "driver_detail_trim_minus_label", "driver_detail_trim_plus_button", "driver_detail_trim_plus_label", "driver_detail_trim_reset_button", "driver_detail_trim_reset_label", "driver_detail_trim_apply_button", "driver_detail_trim_apply_label", "driver_detail_channel_a_selector", "driver_detail_channel_a_selector_label", "driver_detail_channel_b_selector", "driver_detail_channel_b_selector_label", "driver_detail_safety_hint", "driver_action_result_overlay", "driver_action_result_panel", "driver_action_result_title_success", "driver_action_result_title_failure", "driver_action_result_title_unknown", "driver_action_result_message", "driver_action_result_detail", "driver_action_result_close_button", "driver_action_result_close_label", "setting_detail_header", "setting_detail_back_button", "setting_detail_back_label", "setting_detail_title", "setting_detail_name", "setting_detail_state_caption", "setting_detail_state", "setting_detail_info_card", "setting_detail_info_title", "setting_detail_info_divider", "setting_detail_info_caption_1", "setting_detail_info_value_1", "setting_detail_info_caption_2", "setting_detail_info_value_2", "setting_detail_info_caption_3", "setting_detail_info_value_3", "setting_detail_info_caption_4", "setting_detail_info_value_4", "setting_detail_info_caption_5", "setting_detail_info_value_5", "setting_detail_info_caption_6", "setting_detail_info_value_6", "setting_detail_result_card", "setting_detail_result_title", "setting_detail_total_caption", "setting_detail_total_value", "setting_detail_total_unit", "setting_detail_result_divider", "setting_detail_channel_1_card", "setting_detail_channel_1_name", "setting_detail_channel_1_state", "setting_detail_channel_1_target_caption", "setting_detail_channel_1_target_value", "setting_detail_channel_1_target_unit", "setting_detail_channel_1_output_caption", "setting_detail_channel_1_output_value", "setting_detail_channel_1_voltage_caption", "setting_detail_channel_1_voltage_value", "setting_detail_channel_1_voltage_unit", "setting_detail_channel_2_card", "setting_detail_channel_2_name", "setting_detail_channel_2_state", "setting_detail_channel_2_target_caption", "setting_detail_channel_2_target_value", "setting_detail_channel_2_target_unit", "setting_detail_channel_2_output_caption", "setting_detail_channel_2_output_value", "setting_detail_channel_2_voltage_caption", "setting_detail_channel_2_voltage_value", "setting_detail_channel_2_voltage_unit", "setting_detail_table_status_caption", "setting_detail_table_status_value", "setting_detail_hint", "setting_detail_save_button", "setting_detail_save_button_label", "setting_detail_apply_button", "setting_detail_apply_button_label", "setting_detail_footer_status", "setting_detail_info_caption_7", "setting_detail_info_value_7", "setting_detail_change_state", "setting_detail_saved_at", "setting_detail_draft_notice", "setting_detail_original_total", "setting_detail_channel_1_trim", "setting_detail_channel_2_trim", "setting_detail_info_caption_8", "setting_detail_info_value_8", "setting_detail_info_caption_9", "setting_detail_info_value_9", "setting_detail_estimated_accum_caption", "setting_detail_estimated_accum_value", "setting_detail_progress_caption", "setting_detail_progress_value", "setting_detail_estimated_rate_unit", "setting_detail_estimate_state", "setting_confirm_dialog", "setting_confirm_title", "setting_confirm_message", "setting_confirm_block", "setting_confirm_cancel_button", "setting_confirm_cancel_button_label", "setting_confirm_ok_button", "setting_confirm_ok_button_label", "setting_number_input_card", "setting_number_input_title_label", "setting_number_input_editor", "setting_number_input_unit_label", "setting_number_input_keypad", "setting_number_input_cancel_button", "setting_number_input_cancel_button_label", "setting_number_input_done_button", "setting_number_input_done_button_label", "setting_number_input_help_label", "setting_text_input_card", "setting_text_input_title_label", "setting_text_input_editor", "setting_text_input_unit_label", "setting_text_input_keypad", "setting_text_input_cancel_button", "setting_text_input_cancel_button_label", "setting_text_input_done_button", "setting_text_input_done_button_label", "setting_text_input_help_label", "setting_table_header", "setting_table_back_button", "setting_table_back_button_label", "setting_table_title", "setting_table_zone", "setting_table_channel_1_card", "setting_table_channel_1_name", "setting_table_1_state_caption", "setting_table_1_state_value", "setting_table_1_table_id_caption", "setting_table_1_table_id_value", "setting_table_1_table_revision_caption", "setting_table_1_table_revision_value", "setting_table_1_lookup_caption", "setting_table_1_lookup_value", "setting_table_1_base_step_caption", "setting_table_1_base_step_value", "setting_table_1_fine_volt_caption", "setting_table_1_fine_volt_value", "setting_table_1_user_trim_volt_caption", "setting_table_1_user_trim_volt_value", "setting_table_1_final_voltage_caption", "setting_table_1_final_voltage_value", "setting_table_channel_2_card", "setting_table_channel_2_name", "setting_table_2_state_caption", "setting_table_2_state_value", "setting_table_2_table_id_caption", "setting_table_2_table_id_value", "setting_table_2_table_revision_caption", "setting_table_2_table_revision_value", "setting_table_2_lookup_caption", "setting_table_2_lookup_value", "setting_table_2_base_step_caption", "setting_table_2_base_step_value", "setting_table_2_fine_volt_caption", "setting_table_2_fine_volt_value", "setting_table_2_user_trim_volt_caption", "setting_table_2_user_trim_volt_value", "setting_table_2_final_voltage_caption", "setting_table_2_final_voltage_value", "setting_table_warning", "setting_table_open_selection_button", "setting_table_open_selection_button_label", "setting_edit_header", "setting_edit_back_button", "setting_edit_back_button_label", "setting_edit_title", "setting_edit_mode", "setting_edit_form", "setting_edit_form_title", "setting_edit_name_caption", "setting_edit_name_button", "setting_edit_name_button_label", "setting_edit_name_value", "setting_edit_product_caption", "setting_edit_product_button", "setting_edit_product_button_label", "setting_edit_product_value", "setting_edit_lot_caption", "setting_edit_lot_button", "setting_edit_lot_button_label", "setting_edit_lot_value", "setting_edit_prescription_caption", "setting_edit_prescription_button", "setting_edit_prescription_button_label", "setting_edit_prescription_value", "setting_edit_speed_caption", "setting_edit_speed_button", "setting_edit_speed_button_label", "setting_edit_speed_value", "setting_edit_distribution_caption", "setting_edit_distribution_button", "setting_edit_distribution_button_label", "setting_edit_distribution_value", "setting_edit_preview", "setting_edit_preview_title", "setting_edit_preview_hint", "setting_edit_driver_caption", "setting_edit_driver_value", "setting_edit_validation_caption", "setting_edit_validation_value", "setting_edit_save_button", "setting_edit_save_button_label", "setting_edit_table_button", "setting_edit_table_button_label", "setting_edit_review_caption_3", "setting_edit_review_value_3", "setting_edit_review_caption_4", "setting_edit_review_value_4", "setting_edit_review_caption_5", "setting_edit_review_value_5", "setting_edit_review_caption_6", "setting_edit_review_value_6", "run_countdown_backdrop", "run_countdown_panel", "run_countdown_title", "run_countdown_value", "run_countdown_description", "run_countdown_summary_panel", "run_countdown_d1_summary", "run_countdown_d2_summary", "run_countdown_stop_button", "run_countdown_stop_label", "main_status", "main_content", "main_nitrogen", "main_nitrogen_label", "main_direct", "main_direct_label", "main_nitrogen_amount_label", "recipe_nitrogen_rate_input", "main_nitrogen_unit", "main_upper_ratio_label", "main_upper_ratio", "main_lower_ratio_label", "main_lower_ratio", "main_upper_product_label", "main_upper_product", "main_upper_product_arrow", "main_lower_product_label", "main_lower_product", "main_lower_product_arrow", "fertilizer_temp_save", "fertilizer_temp_save_label", "fertilizer_save_settings", "fertilizer_save_settings_label", "main_stop_1", "main_stop_label_1", "ridge_divider_1", "prescription_details_title", "prescription_ratio_label", "prescription_surface_ratio_input", "prescription_ratio_unit", "prescription_surface_n_label", "prescription_surface_n_input", "prescription_surface_n_unit", "prescription_subsurface_n_label", "prescription_subsurface_n_input", "prescription_subsurface_n_unit", "prescription_direct_surface_label", "prescription_direct_surface_input", "prescription_direct_surface_unit", "prescription_direct_subsurface_label", "prescription_direct_subsurface_input", "prescription_direct_subsurface_unit", "prescription_save_scope_notice", "prescription_active_mode", "main_direct_surface_label", "main_direct_surface_input", "main_direct_subsurface_label", "main_direct_subsurface_input", "main_nitrogen_selection_outline", "main_direct_selection_outline", "prescription_nitrogen_surface_result", "prescription_nitrogen_subsurface_result", "prescription_nitrogen_draft_hint", "prescription_product_rate_status", "recipe_action_result_overlay", "recipe_action_result_panel", "recipe_action_result_title_success", "recipe_action_result_title_failure", "recipe_action_result_title_unknown", "recipe_action_result_message", "recipe_action_result_detail", "recipe_action_result_close_button", "recipe_action_result_close_label", "ridge_status", "ridge_content", "ridge_add_button", "ridge_add_button_label", "ridge_left_title", "ridge_edit_button", "ridge_edit_button_label", "ridge_delete_button", "ridge_delete_button_label", "ridge_divider", "ridge_ridge_label", "ridge_ridge_value", "ridge_count_label", "ridge_recipe_ridge_count_input", "ridge_count_unit", "ridge_width_label", "ridge_recipe_ridge_width_input", "ridge_width_unit", "ridge_whole_length_caption", "ridge_whole_length_input", "ridge_whole_length_unit", "ridge_area_only", "ridge_area_only_label", "ridge_area_furrow", "ridge_area_furrow_label", "ridge_all", "ridge_all_label", "ridge_split", "ridge_split_label", "ridge_north_label", "ridge_north_value", "ridge_south_label", "ridge_south_value", "ridge_temp_save", "ridge_temp_save_label", "ridge_save_settings", "ridge_save_settings_label", "ridge_furrow_width_label", "ridge_furrow_width_input", "ridge_furrow_unit", "ridge_work_width_section_title", "ridge_save_scope_notice", "ridge_confirm_notice", "ridge_unsaved_notice", "ridge_active_work_width_mode", "ridge_result_card", "ridge_result_title", "ridge_result_width_caption", "ridge_result_width_value", "ridge_result_width_unit", "ridge_result_area_caption", "ridge_result_area_value", "ridge_result_area_unit", "ridge_result_preparation_caption", "ridge_result_surface_preparation", "ridge_result_subsurface_preparation", "ridge_result_preparation_unit", "ridge_result_status", "ridge_result_subsurface_preparation_caption", "ridge_result_subsurface_preparation_unit", "ridge_delete_confirm_panel", "ridge_delete_confirm_title", "ridge_delete_confirm_target", "ridge_delete_confirm_warning", "ridge_delete_cancel_button", "ridge_delete_cancel_label", "ridge_delete_confirm_button", "ridge_delete_confirm_label", "main_stop_2", "main_stop_label_2", "ridge_form_panel", "ridge_form_title", "ridge_form_hint", "ridge_form_id_label", "ridge_form_auto_id_value", "ridge_form_width_label", "ridge_form_width_input", "ridge_form_note", "ridge_form_cancel_button", "ridge_form_cancel_button_label", "ridge_form_confirm_button", "ridge_form_confirm_button_label", "ridge_action_result_overlay", "ridge_action_result_panel", "ridge_action_result_title_success", "ridge_action_result_title_failure", "ridge_action_result_title_unknown", "ridge_action_result_message", "ridge_action_result_detail", "ridge_action_result_close_button", "ridge_action_result_close_label", "numeric_input_card", "numeric_input_title_label", "numeric_input_editor", "numeric_input_unit_label", "numeric_input_keypad", "numeric_input_cancel_button", "numeric_input_cancel_button_label", "numeric_input_done_button", "numeric_input_done_button_label", "numeric_input_help_label", "ridge_numeric_input_card", "ridge_numeric_input_title_label", "ridge_numeric_input_editor", "ridge_numeric_input_unit_label", "ridge_numeric_input_keypad", "ridge_numeric_input_cancel_button", "ridge_numeric_input_cancel_button_label", "ridge_numeric_input_done_button", "ridge_numeric_input_done_button_label", "ridge_numeric_input_help_label", "calibration_select_header", "calibration_select_back", "calibration_select_back_label", "calibration_select_title", "calibration_select_zone", "calibration_select_slot_1", "calibration_select_slot_1_label", "calibration_select_slot_2", "calibration_select_slot_2_label", "calibration_select_context", "calibration_draft_card", "calibration_draft_caption", "calibration_draft_summary", "calibration_saved_card", "calibration_saved_caption", "calibration_saved_summary", "calibration_applied_card", "calibration_applied_caption", "calibration_applied_summary", "calibration_candidate_list", "calibration_list_title", "calibration_list_columns", "calibration_list_state", "calibration_candidate_detail", "calibration_detail_title", "calibration_detail_id_caption", "calibration_detail_id", "calibration_detail_revision_caption", "calibration_detail_revision", "calibration_detail_approval_caption", "calibration_detail_approval", "calibration_detail_range_caption", "calibration_detail_range", "calibration_detail_points_caption", "calibration_detail_points", "calibration_result_status", "calibration_refresh_button", "calibration_refresh_button_label", "calibration_select_button", "calibration_select_button_label", "calibration_save_button", "calibration_save_button_label", "calibration_confirm_button", "calibration_confirm_button_label", "run_readiness_header", "run_readiness_title", "run_readiness_checked_at", "run_readiness_block_title", "run_readiness_ready_title", "run_readiness_summary", "run_readiness_check_list", "run_readiness_operation_row", "run_readiness_operation_caption", "run_readiness_operation_reason", "run_readiness_operation_status_pass", "run_readiness_operation_status_fail", "run_readiness_operation_status_other", "run_readiness_motor_a_row", "run_readiness_motor_a_caption", "run_readiness_motor_a_reason", "run_readiness_motor_a_status_pass", "run_readiness_motor_a_status_fail", "run_readiness_motor_a_status_other", "run_readiness_motor_b_row", "run_readiness_motor_b_caption", "run_readiness_motor_b_reason", "run_readiness_motor_b_status_pass", "run_readiness_motor_b_status_fail", "run_readiness_motor_b_status_other", "run_readiness_motor_c_row", "run_readiness_motor_c_caption", "run_readiness_motor_c_reason", "run_readiness_motor_c_status_pass", "run_readiness_motor_c_status_fail", "run_readiness_motor_c_status_other", "run_readiness_motor_d_row", "run_readiness_motor_d_caption", "run_readiness_motor_d_reason", "run_readiness_motor_d_status_pass", "run_readiness_motor_d_status_fail", "run_readiness_motor_d_status_other", "run_readiness_speed_row", "run_readiness_speed_caption", "run_readiness_speed_reason", "run_readiness_speed_status_pass", "run_readiness_speed_status_fail", "run_readiness_speed_status_other", "run_readiness_applied_row", "run_readiness_applied_caption", "run_readiness_applied_reason", "run_readiness_applied_status_pass", "run_readiness_applied_status_fail", "run_readiness_applied_status_other", "run_readiness_product_row", "run_readiness_product_caption", "run_readiness_product_reason", "run_readiness_product_status_pass", "run_readiness_product_status_fail", "run_readiness_product_status_other", "run_readiness_table_a_row", "run_readiness_table_a_caption", "run_readiness_table_a_reason", "run_readiness_table_a_status_pass", "run_readiness_table_a_status_fail", "run_readiness_table_a_status_other", "run_readiness_table_b_row", "run_readiness_table_b_caption", "run_readiness_table_b_reason", "run_readiness_table_b_status_pass", "run_readiness_table_b_status_fail", "run_readiness_table_b_status_other", "run_readiness_table_c_row", "run_readiness_table_c_caption", "run_readiness_table_c_reason", "run_readiness_table_c_status_pass", "run_readiness_table_c_status_fail", "run_readiness_table_c_status_other", "run_readiness_table_d_row", "run_readiness_table_d_caption", "run_readiness_table_d_reason", "run_readiness_table_d_status_pass", "run_readiness_table_d_status_fail", "run_readiness_table_d_status_other", "run_readiness_fault_row", "run_readiness_fault_caption", "run_readiness_fault_reason", "run_readiness_fault_status_pass", "run_readiness_fault_status_fail", "run_readiness_fault_status_other", "run_readiness_no_start_hint", "run_readiness_close_button", "run_readiness_close_button_label", "run_readiness_refresh_button", "run_readiness_refresh_button_label", "prescriptionmode_title", "prescription_mode_applied", "prescription_mode_0_card", "prescription_mode_0_title", "prescription_mode_0_description", "prescription_mode_0_button", "prescription_mode_0_button_label", "prescription_mode_1_card", "prescription_mode_1_title", "prescription_mode_1_description", "prescription_mode_1_button", "prescription_mode_1_button_label", "prescription_mode_lock", "prescription_mode_back", "prescription_mode_back_label", "manualtarget_title", "manual_target_ridge", "manual_target_status", "manual_surface_card", "manual_surface_title", "manual_surface_product_dropdown", "manual_surface_lot", "manual_surface_target_caption", "manual_surface_target_input", "manual_surface_decrement_button", "manual_surface_decrement_button_label", "manual_surface_increment_button", "manual_surface_increment_button_label", "manual_subsurface_card", "manual_subsurface_title", "manual_subsurface_product_dropdown", "manual_subsurface_lot", "manual_subsurface_target_caption", "manual_subsurface_target_input", "manual_subsurface_decrement_button", "manual_subsurface_decrement_button_label", "manual_subsurface_increment_button", "manual_subsurface_increment_button_label", "manual_target_lock", "manual_target_save_result", "manual_target_cancel_button", "manual_target_cancel_button_label", "manual_target_save_button", "manual_target_save_button_label", "manual_surface_keypad_overlay", "manual_surface_keypad_panel", "manual_surface_keypad_title", "manual_surface_keypad_editor", "manual_surface_keypad", "manual_surface_keypad_done", "manual_surface_keypad_done_label", "manual_subsurface_keypad_overlay", "manual_subsurface_keypad_panel", "manual_subsurface_keypad_title", "manual_subsurface_keypad_editor", "manual_subsurface_keypad", "manual_subsurface_keypad_done", "manual_subsurface_keypad_done_label" };
+static const char *object_names[] = { "startup_animation", "dashboard", "driver_detail", "setting_detail", "setting_confirm", "setting_number_input", "setting_text_input", "setting_table", "setting_edit", "run_countdown", "system_setting", "ridge_setup", "numeric_input", "ridge_numeric_input", "calibration_select", "run_readiness", "prescription_mode", "manual_target", "startup_top_accent", "startup_brand_label", "startup_subtitle_label", "startup_hopper_backdrop", "startup_hopper_image", "startup_particle_1", "startup_particle_2", "startup_particle_3", "startup_particle_4", "startup_particle_5", "startup_particle_6", "startup_particle_7", "startup_particle_8", "startup_particle_9", "startup_percent_0", "startup_percent_25", "startup_percent_50", "startup_percent_75", "startup_percent_100", "startup_dispensed_label", "startup_progress_track", "startup_progress_fill", "startup_status_label", "startup_module_label", "startup_footer_label", "dashboard_header", "dashboard_brand", "dashboard_title", "dashboard_operation_label", "operation_state_value", "dashboard_can_label", "can_online_value", "dashboard_motor_section_hint", "driver_1_card", "driver_1_number", "driver_1_name", "driver_1_state_value", "driver_1_channel_a_label", "driver_1_channel_b_label", "driver_1_channel_a_value", "driver_1_channel_a_unit", "driver_1_channel_b_value", "driver_1_channel_b_unit", "driver_1_progress_track", "driver_1_progress_fill", "driver_1_output_state_value", "setting_1_card", "setting_1_number", "surface_setting_name", "setting_1_state_value", "surface_setting_name_label", "surface_setting_target_label", "surface_setting_summary_value", "surface_setting_name_unit", "setting_1_target_value", "surface_setting_target_unit", "setting_1_progress_track", "setting_1_progress_fill", "surface_calibration_state_value", "driver_2_card", "driver_2_number", "driver_2_name", "driver_2_state_value", "driver_2_channel_c_label", "driver_2_channel_d_label", "driver_2_channel_c_value", "driver_2_channel_c_unit", "driver_2_channel_d_value", "driver_2_channel_d_unit", "driver_2_progress_track", "driver_2_progress_fill", "driver_2_output_state_value", "setting_2_card", "setting_2_number", "subsurface_setting_name", "setting_2_state_value", "subsurface_setting_name_label", "subsurface_setting_target_label", "subsurface_setting_summary_value", "subsurface_setting_name_unit", "setting_2_target_value", "subsurface_setting_target_unit", "setting_2_progress_track", "setting_2_progress_fill", "subsurface_calibration_state_value", "vehicle_speed_card", "vehicle_speed_title", "vehicle_speed_divider", "vehicle_speed_label", "vehicle_speed_value", "vehicle_speed_unit", "vehicle_target_speed_label", "vehicle_target_speed_value", "vehicle_speed_progress_track", "vehicle_speed_progress_fill", "vehicle_speed_signal_label", "vehicle_speed_signal_value", "dashboard_run_button", "dashboard_system_title", "work_mode_label", "work_mode_value", "recipe_name_label", "recipe_name_value", "dashboard_alert_card", "dashboard_stop_button", "dashboard_setting_caption", "dashboard_setting_label", "dashboard_setting_description", "dashboard_setting_arrow", "dashboard_setting_button_1", "dashboard_setting_top_label_3", "dashboard_setting_button_2", "dashboard_setting_top_label_4", "dashboard_setting_button_3", "dashboard_setting_top_label_6", "setting_1_preparation_caption", "setting_1_preparation_value", "setting_1_preparation_unit", "setting_1_estimated_accum_caption", "setting_1_estimated_accum_value", "setting_1_estimated_accum_unit", "setting_1_progress_caption", "setting_1_progress_value", "setting_1_progress_unit", "setting_2_preparation_caption", "setting_2_preparation_value", "setting_2_preparation_unit", "setting_2_estimated_accum_caption", "setting_2_estimated_accum_value", "setting_2_estimated_accum_unit", "setting_2_progress_caption", "setting_2_progress_value", "setting_2_progress_unit", "dashboard_action_result_overlay", "dashboard_action_result_panel", "dashboard_action_result_title_success", "dashboard_action_result_title_failure", "dashboard_action_result_title_unknown", "dashboard_action_result_message", "dashboard_action_result_detail", "dashboard_action_result_close_button", "dashboard_action_result_close_label", "auto_stop_notice_overlay", "auto_stop_notice_panel", "auto_stop_notice_title", "auto_stop_notice_fault_title", "auto_stop_notice_reason", "auto_stop_notice_detail", "auto_stop_notice_zero_status_card", "auto_stop_notice_zero_status", "auto_stop_notice_ack_hint", "auto_stop_notice_ack_button", "auto_stop_notice_ack_button_label", "driver_detail_backdrop", "driver_detail_panel", "driver_detail_mode_card", "driver_detail_output_card", "driver_detail_mode_divider", "driver_detail_output_divider", "driver_detail_mode_card_title", "driver_detail_channel_card_title", "driver_detail_mode_help", "driver_detail_title", "driver_detail_selected_value", "driver_detail_auto_mode_button", "driver_detail_auto_mode_label", "driver_detail_manual_mode_button", "driver_detail_manual_mode_label", "driver_detail_test_mode_button", "driver_detail_test_mode_label", "driver_detail_close_button", "driver_detail_close_label", "driver_detail_output_caption", "driver_detail_output_step_value", "driver_detail_output_step_unit", "driver_detail_output_slider", "driver_detail_range_hint", "driver_detail_target_summary", "driver_detail_voltage_summary", "driver_detail_trim_minus_button", "driver_detail_trim_minus_label", "driver_detail_trim_plus_button", "driver_detail_trim_plus_label", "driver_detail_trim_reset_button", "driver_detail_trim_reset_label", "driver_detail_trim_apply_button", "driver_detail_trim_apply_label", "driver_detail_channel_a_selector", "driver_detail_channel_a_selector_label", "driver_detail_channel_b_selector", "driver_detail_channel_b_selector_label", "driver_detail_safety_hint", "driver_action_result_overlay", "driver_action_result_panel", "driver_action_result_title_success", "driver_action_result_title_failure", "driver_action_result_title_unknown", "driver_action_result_message", "driver_action_result_detail", "driver_action_result_close_button", "driver_action_result_close_label", "setting_detail_header", "setting_detail_back_button", "setting_detail_back_label", "setting_detail_title", "setting_detail_name", "setting_detail_state_caption", "setting_detail_state", "setting_detail_info_card", "setting_detail_info_title", "setting_detail_info_divider", "setting_detail_info_caption_1", "setting_detail_info_value_1", "setting_detail_info_caption_2", "setting_detail_info_value_2", "setting_detail_info_caption_3", "setting_detail_info_value_3", "setting_detail_info_caption_4", "setting_detail_info_value_4", "setting_detail_info_caption_5", "setting_detail_info_value_5", "setting_detail_info_caption_6", "setting_detail_info_value_6", "setting_detail_result_card", "setting_detail_result_title", "setting_detail_total_caption", "setting_detail_total_value", "setting_detail_result_divider", "setting_detail_channel_1_card", "setting_detail_channel_1_name", "setting_detail_channel_1_state", "setting_detail_channel_1_target_caption", "setting_detail_channel_1_target_value", "setting_detail_channel_1_target_unit", "setting_detail_channel_1_output_caption", "setting_detail_channel_1_output_value", "setting_detail_channel_1_voltage_caption", "setting_detail_channel_1_voltage_value", "setting_detail_channel_1_voltage_unit", "setting_detail_channel_2_card", "setting_detail_channel_2_name", "setting_detail_channel_2_state", "setting_detail_channel_2_target_caption", "setting_detail_channel_2_target_value", "setting_detail_channel_2_target_unit", "setting_detail_channel_2_output_caption", "setting_detail_channel_2_output_value", "setting_detail_channel_2_voltage_caption", "setting_detail_channel_2_voltage_value", "setting_detail_channel_2_voltage_unit", "setting_detail_table_status_caption", "setting_detail_table_status_value", "setting_detail_hint", "setting_detail_save_button", "setting_detail_save_button_label", "setting_detail_apply_button", "setting_detail_apply_button_label", "setting_detail_footer_status", "setting_detail_info_caption_7", "setting_detail_info_value_7", "setting_detail_change_state", "setting_detail_saved_at", "setting_detail_draft_notice", "setting_detail_original_total", "setting_detail_channel_1_trim", "setting_detail_channel_2_trim", "setting_detail_info_caption_8", "setting_detail_info_value_8", "setting_detail_info_caption_9", "setting_detail_info_value_9", "setting_detail_estimated_accum_caption", "setting_detail_estimated_accum_value", "setting_detail_progress_caption", "setting_detail_progress_value", "setting_detail_estimated_rate_unit", "setting_detail_estimate_state", "setting_detail_action_result_overlay", "setting_detail_action_result_panel", "setting_detail_action_result_title_success", "setting_detail_action_result_title_failure", "setting_detail_action_result_title_unknown", "setting_detail_action_result_message", "setting_detail_action_result_detail", "setting_detail_action_result_close_button", "setting_detail_action_result_close_label", "setting_confirm_dialog", "setting_confirm_title", "setting_confirm_message", "setting_confirm_block", "setting_confirm_cancel_button", "setting_confirm_cancel_button_label", "setting_confirm_ok_button", "setting_confirm_ok_button_label", "setting_number_input_card", "setting_number_input_title_label", "setting_number_input_editor", "setting_number_input_unit_label", "setting_number_input_keypad", "setting_number_input_cancel_button", "setting_number_input_cancel_button_label", "setting_number_input_done_button", "setting_number_input_done_button_label", "setting_number_input_help_label", "setting_text_input_card", "setting_text_input_title_label", "setting_text_input_editor", "setting_text_input_unit_label", "setting_text_input_keypad", "setting_text_input_cancel_button", "setting_text_input_cancel_button_label", "setting_text_input_done_button", "setting_text_input_done_button_label", "setting_text_input_help_label", "setting_table_header", "setting_table_back_button", "setting_table_back_button_label", "setting_table_title", "setting_table_zone", "setting_table_channel_1_card", "setting_table_channel_1_name", "setting_table_1_state_caption", "setting_table_1_state_value", "setting_table_1_table_id_caption", "setting_table_1_table_id_value", "setting_table_1_table_revision_caption", "setting_table_1_table_revision_value", "setting_table_1_lookup_caption", "setting_table_1_lookup_value", "setting_table_1_base_step_caption", "setting_table_1_base_step_value", "setting_table_1_fine_volt_caption", "setting_table_1_fine_volt_value", "setting_table_1_user_trim_volt_caption", "setting_table_1_user_trim_volt_value", "setting_table_1_final_voltage_caption", "setting_table_1_final_voltage_value", "setting_table_channel_2_card", "setting_table_channel_2_name", "setting_table_2_state_caption", "setting_table_2_state_value", "setting_table_2_table_id_caption", "setting_table_2_table_id_value", "setting_table_2_table_revision_caption", "setting_table_2_table_revision_value", "setting_table_2_lookup_caption", "setting_table_2_lookup_value", "setting_table_2_base_step_caption", "setting_table_2_base_step_value", "setting_table_2_fine_volt_caption", "setting_table_2_fine_volt_value", "setting_table_2_user_trim_volt_caption", "setting_table_2_user_trim_volt_value", "setting_table_2_final_voltage_caption", "setting_table_2_final_voltage_value", "setting_table_warning", "setting_table_open_selection_button", "setting_table_open_selection_button_label", "setting_edit_header", "setting_edit_back_button", "setting_edit_back_button_label", "setting_edit_title", "setting_edit_mode", "setting_edit_form", "setting_edit_form_title", "setting_edit_name_caption", "setting_edit_name_button", "setting_edit_name_button_label", "setting_edit_name_value", "setting_edit_product_caption", "setting_edit_product_button", "setting_edit_product_button_label", "setting_edit_product_value", "setting_edit_lot_caption", "setting_edit_lot_button", "setting_edit_lot_button_label", "setting_edit_lot_value", "setting_edit_prescription_caption", "setting_edit_prescription_button", "setting_edit_prescription_button_label", "setting_edit_prescription_value", "setting_edit_speed_caption", "setting_edit_speed_button", "setting_edit_speed_button_label", "setting_edit_speed_value", "setting_edit_distribution_caption", "setting_edit_distribution_button", "setting_edit_distribution_button_label", "setting_edit_distribution_value", "setting_edit_preview", "setting_edit_preview_title", "setting_edit_preview_hint", "setting_edit_driver_caption", "setting_edit_driver_value", "setting_edit_validation_caption", "setting_edit_validation_value", "setting_edit_save_button", "setting_edit_save_button_label", "setting_edit_table_button", "setting_edit_table_button_label", "setting_edit_review_caption_3", "setting_edit_review_value_3", "setting_edit_review_caption_4", "setting_edit_review_value_4", "setting_edit_review_caption_5", "setting_edit_review_value_5", "setting_edit_review_caption_6", "setting_edit_review_value_6", "run_countdown_backdrop", "run_countdown_panel", "run_countdown_title", "run_countdown_value", "run_countdown_description", "run_countdown_summary_panel", "run_countdown_d1_summary", "run_countdown_d2_summary", "run_countdown_stop_button", "run_countdown_stop_label", "main_status", "main_content", "main_nitrogen", "main_nitrogen_label", "main_direct", "main_direct_label", "main_nitrogen_amount_label", "recipe_nitrogen_rate_input", "main_nitrogen_unit", "main_upper_ratio_label", "main_upper_ratio", "main_lower_ratio_label", "main_lower_ratio", "main_upper_product_label", "main_upper_product", "main_upper_product_arrow", "main_lower_product_label", "main_lower_product", "main_lower_product_arrow", "fertilizer_temp_save", "fertilizer_temp_save_label", "fertilizer_save_settings", "fertilizer_save_settings_label", "main_stop_1", "main_stop_label_1", "ridge_divider_1", "prescription_details_title", "prescription_ratio_label", "prescription_surface_ratio_input", "prescription_ratio_unit", "prescription_surface_n_label", "prescription_surface_n_input", "prescription_surface_n_unit", "prescription_subsurface_n_label", "prescription_subsurface_n_input", "prescription_subsurface_n_unit", "prescription_direct_surface_label", "prescription_direct_surface_input", "prescription_direct_surface_unit", "prescription_direct_subsurface_label", "prescription_direct_subsurface_input", "prescription_direct_subsurface_unit", "prescription_save_scope_notice", "prescription_active_mode", "main_direct_surface_label", "main_direct_surface_input", "main_direct_subsurface_label", "main_direct_subsurface_input", "main_nitrogen_selection_outline", "main_direct_selection_outline", "prescription_nitrogen_surface_result", "prescription_nitrogen_subsurface_result", "prescription_nitrogen_draft_hint", "prescription_product_rate_status", "recipe_action_result_overlay", "recipe_action_result_panel", "recipe_action_result_title_success", "recipe_action_result_title_failure", "recipe_action_result_title_unknown", "recipe_action_result_message", "recipe_action_result_detail", "recipe_action_result_close_button", "recipe_action_result_close_label", "ridge_status", "ridge_content", "ridge_add_button", "ridge_add_button_label", "ridge_left_title", "ridge_edit_button", "ridge_edit_button_label", "ridge_delete_button", "ridge_delete_button_label", "ridge_divider", "ridge_ridge_label", "ridge_ridge_value", "ridge_count_label", "ridge_recipe_ridge_count_input", "ridge_count_unit", "ridge_width_label", "ridge_recipe_ridge_width_input", "ridge_width_unit", "ridge_whole_length_caption", "ridge_whole_length_input", "ridge_whole_length_unit", "ridge_area_only", "ridge_area_only_label", "ridge_area_furrow", "ridge_area_furrow_label", "ridge_all", "ridge_all_label", "ridge_split", "ridge_split_label", "ridge_north_label", "ridge_north_value", "ridge_south_label", "ridge_south_value", "ridge_temp_save", "ridge_temp_save_label", "ridge_save_settings", "ridge_save_settings_label", "ridge_furrow_width_label", "ridge_furrow_width_input", "ridge_furrow_unit", "ridge_work_width_section_title", "ridge_save_scope_notice", "ridge_confirm_notice", "ridge_unsaved_notice", "ridge_active_work_width_mode", "ridge_result_card", "ridge_result_title", "ridge_result_width_caption", "ridge_result_width_value", "ridge_result_width_unit", "ridge_result_area_caption", "ridge_result_area_value", "ridge_result_area_unit", "ridge_result_preparation_caption", "ridge_result_surface_preparation", "ridge_result_subsurface_preparation", "ridge_result_preparation_unit", "ridge_result_status", "ridge_result_subsurface_preparation_caption", "ridge_result_subsurface_preparation_unit", "ridge_delete_confirm_panel", "ridge_delete_confirm_title", "ridge_delete_confirm_target", "ridge_delete_confirm_warning", "ridge_delete_cancel_button", "ridge_delete_cancel_label", "ridge_delete_confirm_button", "ridge_delete_confirm_label", "main_stop_2", "main_stop_label_2", "ridge_form_panel", "ridge_form_title", "ridge_form_hint", "ridge_form_id_label", "ridge_form_auto_id_value", "ridge_form_width_label", "ridge_form_width_input", "ridge_form_note", "ridge_form_cancel_button", "ridge_form_cancel_button_label", "ridge_form_confirm_button", "ridge_form_confirm_button_label", "ridge_action_result_overlay", "ridge_action_result_panel", "ridge_action_result_title_success", "ridge_action_result_title_failure", "ridge_action_result_title_unknown", "ridge_action_result_message", "ridge_action_result_detail", "ridge_action_result_close_button", "ridge_action_result_close_label", "numeric_input_card", "numeric_input_title_label", "numeric_input_editor", "numeric_input_unit_label", "numeric_input_keypad", "numeric_input_cancel_button", "numeric_input_cancel_button_label", "numeric_input_done_button", "numeric_input_done_button_label", "numeric_input_help_label", "ridge_numeric_input_card", "ridge_numeric_input_title_label", "ridge_numeric_input_editor", "ridge_numeric_input_unit_label", "ridge_numeric_input_keypad", "ridge_numeric_input_cancel_button", "ridge_numeric_input_cancel_button_label", "ridge_numeric_input_done_button", "ridge_numeric_input_done_button_label", "ridge_numeric_input_help_label", "calibration_select_header", "calibration_select_back", "calibration_select_back_label", "calibration_select_title", "calibration_select_zone", "calibration_select_slot_1", "calibration_select_slot_1_label", "calibration_select_slot_2", "calibration_select_slot_2_label", "calibration_select_context", "calibration_draft_card", "calibration_draft_caption", "calibration_draft_summary", "calibration_saved_card", "calibration_saved_caption", "calibration_saved_summary", "calibration_applied_card", "calibration_applied_caption", "calibration_applied_summary", "calibration_candidate_list", "calibration_list_title", "calibration_list_columns", "calibration_list_state", "calibration_candidate_detail", "calibration_detail_title", "calibration_detail_id_caption", "calibration_detail_id", "calibration_detail_revision_caption", "calibration_detail_revision", "calibration_detail_approval_caption", "calibration_detail_approval", "calibration_detail_range_caption", "calibration_detail_range", "calibration_detail_points_caption", "calibration_detail_points", "calibration_result_status", "calibration_refresh_button", "calibration_refresh_button_label", "calibration_select_button", "calibration_select_button_label", "calibration_save_button", "calibration_save_button_label", "calibration_confirm_button", "calibration_confirm_button_label", "run_readiness_header", "run_readiness_title", "run_readiness_checked_at", "run_readiness_block_title", "run_readiness_ready_title", "run_readiness_summary", "run_readiness_check_list", "run_readiness_operation_row", "run_readiness_operation_caption", "run_readiness_operation_reason", "run_readiness_operation_status_pass", "run_readiness_operation_status_fail", "run_readiness_operation_status_other", "run_readiness_motor_a_row", "run_readiness_motor_a_caption", "run_readiness_motor_a_reason", "run_readiness_motor_a_status_pass", "run_readiness_motor_a_status_fail", "run_readiness_motor_a_status_other", "run_readiness_motor_b_row", "run_readiness_motor_b_caption", "run_readiness_motor_b_reason", "run_readiness_motor_b_status_pass", "run_readiness_motor_b_status_fail", "run_readiness_motor_b_status_other", "run_readiness_motor_c_row", "run_readiness_motor_c_caption", "run_readiness_motor_c_reason", "run_readiness_motor_c_status_pass", "run_readiness_motor_c_status_fail", "run_readiness_motor_c_status_other", "run_readiness_motor_d_row", "run_readiness_motor_d_caption", "run_readiness_motor_d_reason", "run_readiness_motor_d_status_pass", "run_readiness_motor_d_status_fail", "run_readiness_motor_d_status_other", "run_readiness_speed_row", "run_readiness_speed_caption", "run_readiness_speed_reason", "run_readiness_speed_status_pass", "run_readiness_speed_status_fail", "run_readiness_speed_status_other", "run_readiness_applied_row", "run_readiness_applied_caption", "run_readiness_applied_reason", "run_readiness_applied_status_pass", "run_readiness_applied_status_fail", "run_readiness_applied_status_other", "run_readiness_product_row", "run_readiness_product_caption", "run_readiness_product_reason", "run_readiness_product_status_pass", "run_readiness_product_status_fail", "run_readiness_product_status_other", "run_readiness_table_a_row", "run_readiness_table_a_caption", "run_readiness_table_a_reason", "run_readiness_table_a_status_pass", "run_readiness_table_a_status_fail", "run_readiness_table_a_status_other", "run_readiness_table_b_row", "run_readiness_table_b_caption", "run_readiness_table_b_reason", "run_readiness_table_b_status_pass", "run_readiness_table_b_status_fail", "run_readiness_table_b_status_other", "run_readiness_table_c_row", "run_readiness_table_c_caption", "run_readiness_table_c_reason", "run_readiness_table_c_status_pass", "run_readiness_table_c_status_fail", "run_readiness_table_c_status_other", "run_readiness_table_d_row", "run_readiness_table_d_caption", "run_readiness_table_d_reason", "run_readiness_table_d_status_pass", "run_readiness_table_d_status_fail", "run_readiness_table_d_status_other", "run_readiness_fault_row", "run_readiness_fault_caption", "run_readiness_fault_reason", "run_readiness_fault_status_pass", "run_readiness_fault_status_fail", "run_readiness_fault_status_other", "run_readiness_no_start_hint", "run_readiness_close_button", "run_readiness_close_button_label", "run_readiness_refresh_button", "run_readiness_refresh_button_label", "prescriptionmode_title", "prescription_mode_applied", "prescription_mode_0_card", "prescription_mode_0_title", "prescription_mode_0_description", "prescription_mode_0_button", "prescription_mode_0_button_label", "prescription_mode_1_card", "prescription_mode_1_title", "prescription_mode_1_description", "prescription_mode_1_button", "prescription_mode_1_button_label", "prescription_mode_lock", "prescription_mode_back", "prescription_mode_back_label", "manualtarget_title", "manual_target_ridge", "manual_target_status", "manual_surface_card", "manual_surface_title", "manual_surface_product_dropdown", "manual_surface_lot", "manual_surface_target_caption", "manual_surface_target_input", "manual_surface_decrement_button", "manual_surface_decrement_button_label", "manual_surface_increment_button", "manual_surface_increment_button_label", "manual_subsurface_card", "manual_subsurface_title", "manual_subsurface_product_dropdown", "manual_subsurface_lot", "manual_subsurface_target_caption", "manual_subsurface_target_input", "manual_subsurface_decrement_button", "manual_subsurface_decrement_button_label", "manual_subsurface_increment_button", "manual_subsurface_increment_button_label", "manual_target_lock", "manual_target_save_result", "manual_target_cancel_button", "manual_target_cancel_button_label", "manual_target_save_button", "manual_target_save_button_label", "manual_surface_keypad_overlay", "manual_surface_keypad_panel", "manual_surface_keypad_title", "manual_surface_keypad_editor", "manual_surface_keypad", "manual_surface_keypad_done", "manual_surface_keypad_done_label", "manual_subsurface_keypad_overlay", "manual_subsurface_keypad_panel", "manual_subsurface_keypad_title", "manual_subsurface_keypad_editor", "manual_subsurface_keypad", "manual_subsurface_keypad_done", "manual_subsurface_keypad_done_label" };
 
 //
 // Event handlers
@@ -323,7 +323,7 @@ static void event_handler_cb_setting_detail_setting_detail_save_button(lv_event_
     
     if (event == LV_EVENT_PRESSED) {
         e->user_data = (void *)0;
-        flowPropagateValueLVGLEvent(flowState, 54, 0, e);
+        flowPropagateValueLVGLEvent(flowState, 53, 0, e);
     }
 }
 
@@ -334,7 +334,18 @@ static void event_handler_cb_setting_detail_setting_detail_apply_button(lv_event
     
     if (event == LV_EVENT_PRESSED) {
         e->user_data = (void *)0;
-        flowPropagateValueLVGLEvent(flowState, 56, 0, e);
+        flowPropagateValueLVGLEvent(flowState, 55, 0, e);
+    }
+}
+
+static void event_handler_cb_setting_detail_setting_detail_action_result_close_button(lv_event_t *e) {
+    lv_event_code_t event = lv_event_get_code(e);
+    void *flowState = lv_event_get_user_data(e);
+    (void)flowState;
+
+    if (event == LV_EVENT_PRESSED) {
+        e->user_data = (void *)0;
+        flowPropagateValueLVGLEvent(flowState, 83, 0, e);
     }
 }
 
@@ -1002,6 +1013,17 @@ static void event_handler_cb_ridge_setup_ridge_south_value(lv_event_t *e) {
     if (event == LV_EVENT_PRESSED) {
         e->user_data = (void *)0;
         flowPropagateValueLVGLEvent(flowState, 33, 0, e);
+    }
+}
+
+static void event_handler_cb_ridge_setup_ridge_temp_save(lv_event_t *e) {
+    lv_event_code_t event = lv_event_get_code(e);
+    void *flowState = lv_event_get_user_data(e);
+    (void)flowState;
+
+    if (event == LV_EVENT_PRESSED) {
+        e->user_data = (void *)0;
+        flowPropagateValueLVGLEvent(flowState, 34, 0, e);
     }
 }
 
@@ -1828,7 +1850,7 @@ void create_screen_startup_animation() {
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0x78838d), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "LOADING DISPENSING\nMODULE");
+            lv_label_set_text(obj, "");
         }
         {
             // startup_footer_label
@@ -1850,6 +1872,15 @@ void create_screen_startup_animation() {
 void tick_screen_startup_animation() {
     void *flowState = getFlowState(0, 0);
     (void)flowState;
+    {
+        const char *new_val = evalTextProperty(flowState, 24, 3, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.startup_module_label);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.startup_module_label;
+            lv_label_set_text(objects.startup_module_label, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
 }
 
 void create_screen_dashboard() {
@@ -3701,7 +3732,7 @@ void create_screen_dashboard() {
                     // dashboard_action_result_panel
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.dashboard_action_result_panel = obj;
-                    lv_obj_set_pos(obj, 112, 82);
+                    lv_obj_set_pos(obj, 112, 30);
                     lv_obj_set_size(obj, 800, 436);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -3864,7 +3895,7 @@ void create_screen_dashboard() {
                     // auto_stop_notice_panel
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.auto_stop_notice_panel = obj;
-                    lv_obj_set_pos(obj, 112, 41);
+                    lv_obj_set_pos(obj, 112, 30);
                     lv_obj_set_size(obj, 800, 456);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -4914,8 +4945,8 @@ void create_screen_driver_detail() {
             // driver_detail_voltage_summary
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.driver_detail_voltage_summary = obj;
-            lv_obj_set_pos(obj, 680, 322);
-            lv_obj_set_size(obj, 300, 34);
+            lv_obj_set_pos(obj, 656, 322);
+            lv_obj_set_size(obj, 344, 34);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xf5f7fa), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5158,7 +5189,7 @@ void create_screen_driver_detail() {
                     // driver_action_result_panel
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.driver_action_result_panel = obj;
-                    lv_obj_set_pos(obj, 112, 82);
+                    lv_obj_set_pos(obj, 112, 30);
                     lv_obj_set_size(obj, 800, 436);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5603,7 +5634,7 @@ void create_screen_setting_detail() {
             // setting_detail_name
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_name = obj;
-            lv_obj_set_pos(obj, 365, 16);
+            lv_obj_set_pos(obj, 235, 15);
             lv_obj_set_size(obj, 330, 34);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5619,7 +5650,7 @@ void create_screen_setting_detail() {
             // setting_detail_state_caption
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_state_caption = obj;
-            lv_obj_set_pos(obj, 782, 19);
+            lv_obj_set_pos(obj, 530, 15);
             lv_obj_set_size(obj, 58, 26);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5635,8 +5666,8 @@ void create_screen_setting_detail() {
             // setting_detail_state
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_state = obj;
-            lv_obj_set_pos(obj, 840, 16);
-            lv_obj_set_size(obj, 160, 32);
+            lv_obj_set_pos(obj, 762, 16);
+            lv_obj_set_size(obj, 238, 32);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0x28c978), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5956,7 +5987,7 @@ void create_screen_setting_detail() {
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_total_value = obj;
             lv_obj_set_pos(obj, 735, 84);
-            lv_obj_set_size(obj, 178, 50);
+            lv_obj_set_size(obj, 245, 50);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr28, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5966,22 +5997,6 @@ void create_screen_setting_detail() {
             lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_label_set_text(obj, "");
-        }
-        {
-            // setting_detail_total_unit
-            lv_obj_t *obj = lv_label_create(parent_obj);
-            objects.setting_detail_total_unit = obj;
-            lv_obj_set_pos(obj, 918, 101);
-            lv_obj_set_size(obj, 72, 24);
-            lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
-            lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_color(obj, lv_color_hex(0x8fa0ae), LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "kg/min");
         }
         {
             // setting_detail_result_divider
@@ -6085,7 +6100,7 @@ void create_screen_setting_detail() {
             // setting_detail_channel_1_target_unit
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_channel_1_target_unit = obj;
-            lv_obj_set_pos(obj, 612, 216);
+            lv_obj_set_pos(obj, 612, 210);
             lv_obj_set_size(obj, 60, 22);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6165,7 +6180,7 @@ void create_screen_setting_detail() {
             // setting_detail_channel_1_voltage_unit
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_channel_1_voltage_unit = obj;
-            lv_obj_set_pos(obj, 635, 307);
+            lv_obj_set_pos(obj, 635, 301);
             lv_obj_set_size(obj, 23, 22);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6262,7 +6277,7 @@ void create_screen_setting_detail() {
             // setting_detail_channel_2_target_unit
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_channel_2_target_unit = obj;
-            lv_obj_set_pos(obj, 902, 216);
+            lv_obj_set_pos(obj, 902, 210);
             lv_obj_set_size(obj, 60, 22);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6342,7 +6357,7 @@ void create_screen_setting_detail() {
             // setting_detail_channel_2_voltage_unit
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_channel_2_voltage_unit = obj;
-            lv_obj_set_pos(obj, 925, 307);
+            lv_obj_set_pos(obj, 925, 301);
             lv_obj_set_size(obj, 23, 22);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6529,7 +6544,7 @@ void create_screen_setting_detail() {
             // setting_detail_change_state
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_change_state = obj;
-            lv_obj_set_pos(obj, 410, 45);
+            lv_obj_set_pos(obj, 280, 44);
             lv_obj_set_size(obj, 145, 20);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6561,8 +6576,8 @@ void create_screen_setting_detail() {
             // setting_detail_draft_notice
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.setting_detail_draft_notice = obj;
-            lv_obj_set_pos(obj, 584, 47);
-            lv_obj_set_size(obj, 254, 22);
+            lv_obj_set_pos(obj, 530, 43);
+            lv_obj_set_size(obj, 345, 22);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xf9b938), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -6791,6 +6806,169 @@ void create_screen_setting_detail() {
             lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_label_set_text(obj, "");
         }
+        {
+            // setting_detail_action_result_overlay
+            lv_obj_t *obj = lv_obj_create(parent_obj);
+            objects.setting_detail_action_result_overlay = obj;
+            lv_obj_set_pos(obj, 0, 0);
+            lv_obj_set_size(obj, 1024, 600);
+            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+            lv_obj_set_style_bg_color(obj, lv_color_hex(0x03090f), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_opa(obj, 220, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_color(obj, lv_color_hex(0x293540), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_radius(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+            {
+                lv_obj_t *parent_obj = obj;
+                {
+                    // setting_detail_action_result_panel
+                    lv_obj_t *obj = lv_obj_create(parent_obj);
+                    objects.setting_detail_action_result_panel = obj;
+                    lv_obj_set_pos(obj, 112, 30);
+                    lv_obj_set_size(obj, 800, 436);
+                    lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                    lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_border_color(obj, lv_color_hex(0x293540), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_border_width(obj, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_radius(obj, 10, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    {
+                        lv_obj_t *parent_obj = obj;
+                        {
+                            // setting_detail_action_result_title_success
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.setting_detail_action_result_title_success = obj;
+                            lv_obj_set_pos(obj, 28, 22);
+                            lv_obj_set_size(obj, 744, 40);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_PRESS_LOCK|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                            lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr28, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0x2ecc71), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text(obj, "");
+                        }
+                        {
+                            // setting_detail_action_result_title_failure
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.setting_detail_action_result_title_failure = obj;
+                            lv_obj_set_pos(obj, 28, 22);
+                            lv_obj_set_size(obj, 744, 40);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_PRESS_LOCK|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                            lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr28, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0xff6767), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text(obj, "");
+                        }
+                        {
+                            // setting_detail_action_result_title_unknown
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.setting_detail_action_result_title_unknown = obj;
+                            lv_obj_set_pos(obj, 28, 22);
+                            lv_obj_set_size(obj, 744, 40);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_PRESS_LOCK|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                            lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr28, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0xf9b938), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text(obj, "");
+                        }
+                        {
+                            // setting_detail_action_result_message
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.setting_detail_action_result_message = obj;
+                            lv_obj_set_pos(obj, 28, 78);
+                            lv_obj_set_size(obj, 744, 65);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_PRESS_LOCK|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                            lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text(obj, "");
+                        }
+                        {
+                            // setting_detail_action_result_detail
+                            lv_obj_t *obj = lv_label_create(parent_obj);
+                            objects.setting_detail_action_result_detail = obj;
+                            lv_obj_set_pos(obj, 28, 154);
+                            lv_obj_set_size(obj, 744, 190);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_PRESS_LOCK|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                            lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_color(obj, lv_color_hex(0xb6c3cf), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_label_set_text(obj, "");
+                        }
+                        {
+                            // setting_detail_action_result_close_button
+                            lv_obj_t *obj = lv_button_create(parent_obj);
+                            objects.setting_detail_action_result_close_button = obj;
+                            lv_obj_set_pos(obj, 572, 365);
+                            lv_obj_set_size(obj, 200, 46);
+                            lv_obj_add_event_cb(obj, event_handler_cb_setting_detail_setting_detail_action_result_close_button, LV_EVENT_ALL, flowState);
+                            lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_ON_FOCUS|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                            lv_obj_set_style_bg_color(obj, lv_color_hex(0xf9b938), LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_radius(obj, 8, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                            lv_obj_set_style_bg_color(obj, lv_color_hex(0xd89a16), LV_PART_MAIN | LV_STATE_PRESSED);
+                            {
+                                lv_obj_t *parent_obj = obj;
+                                {
+                                    // setting_detail_action_result_close_label
+                                    lv_obj_t *obj = lv_label_create(parent_obj);
+                                    objects.setting_detail_action_result_close_label = obj;
+                                    lv_obj_set_pos(obj, 0, 8);
+                                    lv_obj_set_size(obj, 200, 30);
+                                    lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_PRESS_LOCK|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
+                                    lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_text_color(obj, lv_color_hex(0x191506), LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_left(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_right(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_top(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+                                    lv_label_set_text_static(obj, "확인");
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
     
     tick_screen_setting_detail();
@@ -6890,7 +7068,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 30, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 29, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_1_name);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_1_name;
@@ -6899,7 +7077,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 31, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 30, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_1_state);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_1_state;
@@ -6908,7 +7086,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 33, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 32, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_1_target_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_1_target_value;
@@ -6917,7 +7095,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 36, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 35, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_1_output_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_1_output_value;
@@ -6926,7 +7104,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 38, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 37, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_1_voltage_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_1_voltage_value;
@@ -6935,7 +7113,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 41, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 40, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_2_name);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_2_name;
@@ -6944,7 +7122,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 43, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 41, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_2_state);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_2_state;
@@ -6953,7 +7131,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 44, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 43, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_2_target_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_2_target_value;
@@ -6962,7 +7140,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 47, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 46, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_2_output_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_2_output_value;
@@ -6971,7 +7149,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 49, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 47, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_2_voltage_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_2_voltage_value;
@@ -6980,7 +7158,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 52, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 51, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_table_status_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_table_status_value;
@@ -6989,7 +7167,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 58, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 57, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_footer_status);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_footer_status;
@@ -6998,7 +7176,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 60, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 59, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_info_value_7);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_info_value_7;
@@ -7007,7 +7185,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 61, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 60, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_change_state);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_change_state;
@@ -7016,7 +7194,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 62, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 61, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_saved_at);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_saved_at;
@@ -7025,7 +7203,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 63, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 62, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_draft_notice);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_draft_notice;
@@ -7034,7 +7212,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 65, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 64, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_1_trim);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_1_trim;
@@ -7043,7 +7221,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 66, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 65, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_channel_2_trim);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_channel_2_trim;
@@ -7052,7 +7230,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 68, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 67, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_info_value_8);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_info_value_8;
@@ -7061,7 +7239,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 70, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 69, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_info_value_9);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_info_value_9;
@@ -7070,7 +7248,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 72, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 71, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_estimated_accum_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_estimated_accum_value;
@@ -7079,7 +7257,7 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 74, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 73, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_progress_value);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_progress_value;
@@ -7088,11 +7266,108 @@ void tick_screen_setting_detail() {
         }
     }
     {
-        const char *new_val = evalTextProperty(flowState, 76, 3, "Failed to evaluate Text in Label widget");
+        const char *new_val = evalTextProperty(flowState, 75, 3, "Failed to evaluate Text in Label widget");
         const char *cur_val = lv_label_get_text(objects.setting_detail_estimate_state);
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.setting_detail_estimate_state;
             lv_label_set_text(objects.setting_detail_estimate_state, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        bool new_val = evalBooleanProperty(flowState, 76, 3, "Failed to evaluate Hidden flag");
+        bool cur_val = lv_obj_has_flag(objects.setting_detail_action_result_overlay, LV_OBJ_FLAG_HIDDEN);
+        if (new_val != cur_val) {
+            tick_value_change_obj = objects.setting_detail_action_result_overlay;
+            if (new_val) {
+                lv_obj_add_flag(objects.setting_detail_action_result_overlay, LV_OBJ_FLAG_HIDDEN);
+            } else {
+                lv_obj_remove_flag(objects.setting_detail_action_result_overlay, LV_OBJ_FLAG_HIDDEN);
+            }
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 78, 4, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.setting_detail_action_result_title_success);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.setting_detail_action_result_title_success;
+            lv_label_set_text(objects.setting_detail_action_result_title_success, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        bool new_val = evalBooleanProperty(flowState, 78, 3, "Failed to evaluate Hidden flag");
+        bool cur_val = lv_obj_has_flag(objects.setting_detail_action_result_title_success, LV_OBJ_FLAG_HIDDEN);
+        if (new_val != cur_val) {
+            tick_value_change_obj = objects.setting_detail_action_result_title_success;
+            if (new_val) {
+                lv_obj_add_flag(objects.setting_detail_action_result_title_success, LV_OBJ_FLAG_HIDDEN);
+            } else {
+                lv_obj_remove_flag(objects.setting_detail_action_result_title_success, LV_OBJ_FLAG_HIDDEN);
+            }
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 79, 4, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.setting_detail_action_result_title_failure);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.setting_detail_action_result_title_failure;
+            lv_label_set_text(objects.setting_detail_action_result_title_failure, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        bool new_val = evalBooleanProperty(flowState, 79, 3, "Failed to evaluate Hidden flag");
+        bool cur_val = lv_obj_has_flag(objects.setting_detail_action_result_title_failure, LV_OBJ_FLAG_HIDDEN);
+        if (new_val != cur_val) {
+            tick_value_change_obj = objects.setting_detail_action_result_title_failure;
+            if (new_val) {
+                lv_obj_add_flag(objects.setting_detail_action_result_title_failure, LV_OBJ_FLAG_HIDDEN);
+            } else {
+                lv_obj_remove_flag(objects.setting_detail_action_result_title_failure, LV_OBJ_FLAG_HIDDEN);
+            }
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 80, 4, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.setting_detail_action_result_title_unknown);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.setting_detail_action_result_title_unknown;
+            lv_label_set_text(objects.setting_detail_action_result_title_unknown, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        bool new_val = evalBooleanProperty(flowState, 80, 3, "Failed to evaluate Hidden flag");
+        bool cur_val = lv_obj_has_flag(objects.setting_detail_action_result_title_unknown, LV_OBJ_FLAG_HIDDEN);
+        if (new_val != cur_val) {
+            tick_value_change_obj = objects.setting_detail_action_result_title_unknown;
+            if (new_val) {
+                lv_obj_add_flag(objects.setting_detail_action_result_title_unknown, LV_OBJ_FLAG_HIDDEN);
+            } else {
+                lv_obj_remove_flag(objects.setting_detail_action_result_title_unknown, LV_OBJ_FLAG_HIDDEN);
+            }
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 81, 3, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.setting_detail_action_result_message);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.setting_detail_action_result_message;
+            lv_label_set_text(objects.setting_detail_action_result_message, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 82, 3, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.setting_detail_action_result_detail);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.setting_detail_action_result_detail;
+            lv_label_set_text(objects.setting_detail_action_result_detail, new_val);
             tick_value_change_obj = NULL;
         }
     }
@@ -9606,7 +9881,7 @@ void create_screen_run_countdown() {
             // run_countdown_panel
             lv_obj_t *obj = lv_obj_create(parent_obj);
             objects.run_countdown_panel = obj;
-            lv_obj_set_pos(obj, 172, 31);
+            lv_obj_set_pos(obj, 172, 30);
             lv_obj_set_size(obj, 680, 471);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -10772,7 +11047,7 @@ void create_screen_system_setting() {
                     // recipe_action_result_panel
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.recipe_action_result_panel = obj;
-                    lv_obj_set_pos(obj, 112, 82);
+                    lv_obj_set_pos(obj, 112, 30);
                     lv_obj_set_size(obj, 800, 436);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -12199,6 +12474,7 @@ void create_screen_ridge_setup() {
                     objects.ridge_temp_save = obj;
                     lv_obj_set_pos(obj, 19, 377);
                     lv_obj_set_size(obj, 190, 46);
+                    lv_obj_add_event_cb(obj, event_handler_cb_ridge_setup_ridge_temp_save, LV_EVENT_ALL, flowState);
                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x16212b), LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_radius(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_border_color(obj, lv_color_hex(0x364655), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -12987,7 +13263,7 @@ void create_screen_ridge_setup() {
                     // ridge_action_result_panel
                     lv_obj_t *obj = lv_obj_create(parent_obj);
                     objects.ridge_action_result_panel = obj;
-                    lv_obj_set_pos(obj, 112, 82);
+                    lv_obj_set_pos(obj, 112, 30);
                     lv_obj_set_size(obj, 800, 436);
                     lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICK_FOCUSABLE|LV_OBJ_FLAG_GESTURE_BUBBLE|LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW|LV_OBJ_FLAG_SNAPPABLE);
                     lv_obj_set_style_bg_color(obj, lv_color_hex(0x111922), LV_PART_MAIN | LV_STATE_DEFAULT);

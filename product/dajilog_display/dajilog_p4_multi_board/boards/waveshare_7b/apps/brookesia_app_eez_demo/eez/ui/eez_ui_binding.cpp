@@ -9,6 +9,7 @@
  * 이 파일에서 CAN 송신이나 NVS 쓰기를 직접 실행하지 않는다.
  */
 #include "eez_ui_binding.h"
+#include "dajilog_fw_version.h"
 
 #include <cerrno>
 #include <climits>
@@ -47,6 +48,7 @@ const char *TAG = "EezUiBinding7B";
 dajilog_ui_adaptor_t s_adaptor = {};
 bool s_attached = false;
 lv_obj_t *s_previous_setting_screen = nullptr;
+char s_fw_version_text[64] = {};
 char s_ridge_count_text[32] = {};
 char s_ridge_width_text[32] = {};
 char s_actual_length_text[32] = {};
@@ -128,7 +130,7 @@ int64_t s_manual_request_deadline = 0;
 bool s_manual_review_from_dashboard = false;
 bool s_auto_detail_from_dashboard = false;
 // D-010: SettingConfirm 뒤 SettingDetail에서 보여주는 비동기 처리 결과.
-enum class SettingResultPhase { Hidden, Pending, Success, Failure, Unknown };
+enum class SettingResultPhase { Hidden, Pending, Success, Review, Failure, Unknown };
 SettingResultPhase s_setting_result_phase = SettingResultPhase::Hidden;
 bool s_setting_result_active = false;
 lv_obj_t *s_setting_result_overlay = nullptr;
@@ -771,6 +773,7 @@ void render_auto_setting_views(bool include_detail)
     if (objects.setting_detail_info_caption_2) lv_label_set_text(objects.setting_detail_info_caption_2, "계산폭 (m)");
     if (objects.setting_detail_info_caption_3) lv_label_set_text(objects.setting_detail_info_caption_3, "실제 길이 (m)");
     if (objects.setting_detail_info_caption_6) lv_label_set_text(objects.setting_detail_info_caption_6, "처방량 (kg/10a)");
+    if (objects.setting_detail_info_caption_8) lv_label_set_text(objects.setting_detail_info_caption_8, "기준속도 (km/h)");
 
     const size_t selected = static_cast<size_t>(s_selected_zone);
     /* 작업 전 확인은 다음 운전을 위해 편집·저장 중인 설정의 미리보기다.
@@ -1047,9 +1050,16 @@ void render_auto_setting_views(bool include_detail)
         draft.saved_readiness == DAJILOG_SETTING_CONFIGURED;
     for (size_t i = 0; i < DAJILOG_MOTOR_CHANNEL_COUNT; ++i)
         can_confirm = can_confirm && draft.calibration[i].table_id[0] != '\0';
+    const bool table_ready = can_confirm;
+    /* D-017: Saved 기준속도에서 한 채널이라도 표 범위 밖이면 적용을 안내하지 않는다. */
+    for (size_t i = 0; i < DAJILOG_SETTING_ZONE_COUNT && can_confirm; ++i) {
+        const CalibrationPreview zone_preview = calculate_calibration_preview(draft, i);
+        can_confirm = zone_preview.in_range[0] && zone_preview.in_range[1];
+    }
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_FOOTER_STATUS_TEXT,
                  s_setting_status[0] ? s_setting_status :
                  can_confirm ? "A~D 표 선택·저장 완료 · 운전에 적용 가능" :
+                 table_ready ? "기준속도 목표와 배출량표 범위를 확인하세요" :
                  editable ? "설정 저장과 A~D 배출량표 선택이 필요합니다" :
                             "운전 정지 후 변경할 수 있습니다");
     if (objects.setting_detail_apply_button) {
@@ -1115,12 +1125,84 @@ void show_action_result(const char *state, const char *title,
                                  eez::BooleanValue(true));
 }
 
+
+/** @brief [D-017 작업 전 확인] NVS Saved의 기준속도 목표와 선택 표 범위를 비교한다.
+ * 화면의 Draft 미리보기와 분리하며 이 함수는 저장·모터 명령을 내리지 않는다.
+ * LVGL Task의 중첩 호출 스택을 줄이기 위해 대형 Snapshot은 정적 공간을 쓴다. */
+bool build_saved_range_review(char *message, size_t capacity)
+{
+    static dajilog_product_settings_snapshot_t saved;
+    static dajilog_ridge_profiles_snapshot_t ridges;
+    saved = {};
+    ridges = {};
+    if (dajilog_system_core_get_settings_saved(&saved) != ESP_OK ||
+        saved.saved_revision == 0U ||
+        dajilog_system_core_get_ridge_profiles(&ridges) != ESP_OK) {
+        std::snprintf(message, capacity,
+                      "저장됐지만 표 범위를 확인하지 못했습니다. 설정을 다시 확인하세요.");
+        return false;
+    }
+    char failures[256] = {};
+    for (size_t zone = static_cast<size_t>(s_selected_zone);
+         zone == static_cast<size_t>(s_selected_zone); ++zone) {
+        dajilog_flow_target_t flow = {};
+        const bool flow_ok = dajilog_flow_calculate_preview(
+            &ridges, &saved.zones[zone], &flow) == DAJILOG_FLOW_CALC_OK;
+        for (size_t index = 0; index < 2U; ++index) {
+            const size_t motor = zone * 2U + index;
+            const char channel = static_cast<char>('A' + motor);
+            const auto &binding = saved.calibration[motor];
+            dajilog_calibration_summary_t table = {};
+            char reason[112] = {};
+            const bool found = binding.table_id[0] != '\0' &&
+                dajilog_calibration_catalog_find(
+                    channel, binding.table_id, binding.revision, &table) == ESP_OK;
+            const bool mapped = found && table.approved &&
+                table.content_hash == binding.content_hash &&
+                std::strcmp(table.product_code, saved.selected_product_codes[zone]) == 0 &&
+                (!saved.zones[zone].lot[0] ||
+                 std::strcmp(table.product_lot, saved.zones[zone].lot) == 0);
+            if (!mapped)
+                std::snprintf(reason, sizeof(reason), "%c: 배출량표 재선택 필요", channel);
+            else if (!flow_ok || flow.channel_target_g_min[index] == 0U)
+                std::snprintf(reason, sizeof(reason), "%c: 두둑·처방·속도 확인 필요", channel);
+            else if (flow.channel_target_g_min[index] < table.min_discharge_g_min)
+                std::snprintf(reason, sizeof(reason),
+                    "%c: 목표 %lu < 표 최소 %lu g/min", channel,
+                    static_cast<unsigned long>(flow.channel_target_g_min[index]),
+                    static_cast<unsigned long>(table.min_discharge_g_min));
+            else if (flow.channel_target_g_min[index] > table.max_discharge_g_min)
+                std::snprintf(reason, sizeof(reason),
+                    "%c: 목표 %lu > 표 최대 %lu g/min", channel,
+                    static_cast<unsigned long>(flow.channel_target_g_min[index]),
+                    static_cast<unsigned long>(table.max_discharge_g_min));
+            if (reason[0]) {
+                const size_t used = std::strlen(failures);
+                if (used < sizeof(failures) - 1U)
+                    std::snprintf(failures + used, sizeof(failures) - used,
+                                  "%s%s", used ? "\n" : "", reason);
+            }
+        }
+    }
+    if (failures[0]) {
+        std::snprintf(message, capacity,
+            "설정은 저장됐습니다. 운전 적용 전 확인하세요.\n%s", failures);
+        return false;
+    }
+    std::snprintf(message, capacity,
+        static_cast<size_t>(s_selected_zone) == 0U
+            ? "설정이 저장됐습니다. A/B 목표가 표 범위 안에 있습니다.\n운전에는 아직 적용되지 않았습니다."
+            : "설정이 저장됐습니다. C/D 목표가 표 범위 안에 있습니다.\n운전에는 아직 적용되지 않았습니다.");
+    return true;
+}
+
 /** @brief [D-010 설정 카드] 실제 저장/적용 결과를 상세 화면에 표시한다. */
 void show_setting_result(SettingResultPhase phase, const char *title,
                          const char *message)
 {
     if (!s_setting_result_active && phase != SettingResultPhase::Hidden) return;
     s_setting_result_phase = phase;
+    /* D-017: 범위 검토는 작업자가 읽고 닫을 때까지 유지한다. */
     s_setting_result_close_at = phase == SettingResultPhase::Success
         ? esp_timer_get_time() + 3000000 : 0;
     if (!s_setting_result_overlay) return;
@@ -1132,7 +1214,8 @@ void show_setting_result(SettingResultPhase phase, const char *title,
     lv_label_set_text(s_setting_result_message, message);
     lv_obj_set_style_text_color(s_setting_result_title,
         lv_color_hex(phase == SettingResultPhase::Success ? 0x3fc88b :
-                     phase == SettingResultPhase::Pending ? 0xf4bb45 : 0xef7777), 0);
+                     phase == SettingResultPhase::Pending || phase == SettingResultPhase::Review
+                         ? 0xf4bb45 : 0xef7777), 0);
     if (phase == SettingResultPhase::Failure || phase == SettingResultPhase::Unknown) {
         lv_obj_remove_flag(s_setting_result_action, LV_OBJ_FLAG_HIDDEN);
         lv_label_set_text(s_setting_result_action_label,
@@ -1480,16 +1563,47 @@ void render_message(const dajilog_ui_msg_t *message, void *)
                message->sequence == s_setting_request_sequence) {
         s_setting_request_sequence = 0U;
         const bool confirmed = s_setting_request_topic == DAJILOG_UI_CMD_SETTINGS_CONFIRM;
-        show_setting_result(message->result == DAJILOG_UI_RESULT_OK
-                ? SettingResultPhase::Success : SettingResultPhase::Failure,
-            message->result == DAJILOG_UI_RESULT_OK
-                ? confirmed ? "운전 설정을 적용했습니다" : "설정을 저장했습니다"
-                : confirmed ? "운전 적용 실패" : "설정 저장 실패",
-            message->result == DAJILOG_UI_RESULT_OK
-                ? confirmed ? "현재 운전 설정이 갱신됐습니다."
-                            : "NVS에 저장됐습니다.\n운전에는 아직 적용되지 않았습니다."
-                : confirmed ? "제품·Lot·A~D 표와 운전 상태를 확인하세요."
-                            : "입력값과 저장소 상태를 확인한 뒤 다시 시도하세요.");
+        char review_message[384] = {};
+        const bool review_save = message->result == DAJILOG_UI_RESULT_OK &&
+            !confirmed && !s_recipe_save_notice_pending && s_setting_result_active;
+        if (review_save) {
+            /* D-017: D-010 대기 레이어를 닫고, Front의 상세 결과 팝업 하나만 연다. */
+            const bool review_ok = build_saved_range_review(
+                review_message, sizeof(review_message));
+            show_setting_result(SettingResultPhase::Hidden, "", "");
+            s_setting_result_active = false;
+            static dajilog_product_settings_snapshot_t saved_review;
+            saved_review = {};
+            const bool have_revision =
+                dajilog_system_core_get_settings_saved(&saved_review) == ESP_OK &&
+                saved_review.saved_revision != 0U;
+            char revision_text[24] = {};
+            if (have_revision)
+                std::snprintf(revision_text, sizeof(revision_text), "%lu",
+                    static_cast<unsigned long>(saved_review.saved_revision));
+            setting_text(FLOW_GLOBAL_VARIABLE_ACTION_RESULT_SAVED_REVISION_TEXT,
+                         have_revision ? revision_text : "--");
+            eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_ACTION_RESULT_NOTICE_SEQUENCE,
+                eez::IntegerValue(static_cast<int32_t>(message->sequence)));
+            eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_ACTION_RESULT_ACK_SEQUENCE,
+                eez::IntegerValue(0));
+            show_action_result(review_ok ? "SUCCESS" : "REVIEW",
+                review_ok ? "설정 저장 완료" : "설정 저장 · 확인 필요",
+                review_ok ? "현재 채널 목표가 표 범위 안에 있습니다."
+                          : "설정은 저장됐습니다. 운전 적용 전 확인하세요.",
+                review_message);
+        } else {
+            show_setting_result(message->result == DAJILOG_UI_RESULT_OK
+                    ? SettingResultPhase::Success : SettingResultPhase::Failure,
+                message->result == DAJILOG_UI_RESULT_OK
+                    ? confirmed ? "운전 설정을 적용했습니다" : "설정을 저장했습니다"
+                    : confirmed ? "운전 적용 실패" : "설정 저장 실패",
+                message->result == DAJILOG_UI_RESULT_OK
+                    ? confirmed ? "현재 운전 설정이 갱신됐습니다."
+                                : "NVS에 저장됐습니다.\n운전에는 아직 적용되지 않았습니다."
+                    : confirmed ? "제품·Lot·A~D 표와 운전 상태를 확인하세요."
+                                : "입력값과 저장소 상태를 확인한 뒤 다시 시도하세요.");
+        }
         if (s_recipe_save_notice_pending) {
             s_recipe_save_notice_pending = false;
             if (message->result == DAJILOG_UI_RESULT_OK) capture_recipe_save_notice(true);
@@ -2233,12 +2347,12 @@ void render_manual_setting_detail()
     std::snprintf(value, sizeof(value), "%.2f kg/min", saved.target_kg_min[zone]);
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_CALCULATED_WIDTH_M_TEXT, value);
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_TOTAL_TARGET_TEXT, value);
-    setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_ACTUAL_LENGTH_M_TEXT, "A/B 또는 C/D 균등");
+    setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_ACTUAL_LENGTH_M_TEXT, "A/B 또는 C/D 반반");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_PRODUCT_TEXT, product ? product->name : "제품 없음");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_LOT_TEXT, product ? product->lot : "--");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_PRESCRIPTION_TEXT, "수동 분당 목표");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_DISTRIBUTION_TEXT, "50% / 50%");
-    setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_SPEED_TEXT, "속도와 무관");
+    setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_SPEED_TEXT, "목표 고정");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_PREPARATION_KG_TEXT, "--");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_DRIVER_TEXT, zone == 0U ? "D1 · A/B" : "D2 · C/D");
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_CALIBRATION_TEXT,
@@ -2275,6 +2389,7 @@ void render_manual_setting_detail()
     if (objects.setting_detail_info_caption_2) lv_label_set_text(objects.setting_detail_info_caption_2, "합계 목표");
     if (objects.setting_detail_info_caption_3) lv_label_set_text(objects.setting_detail_info_caption_3, "채널 배분");
     if (objects.setting_detail_info_caption_6) lv_label_set_text(objects.setting_detail_info_caption_6, "목표 단위");
+    if (objects.setting_detail_info_caption_8) lv_label_set_text(objects.setting_detail_info_caption_8, "속도 반영");
     if (objects.setting_detail_info_card) lv_obj_add_state(objects.setting_detail_info_card, LV_STATE_DISABLED);
     if (objects.setting_detail_save_button) lv_obj_add_state(objects.setting_detail_save_button, LV_STATE_DISABLED);
     if (objects.setting_detail_apply_button) {
@@ -3785,6 +3900,10 @@ extern "C" bool eez_ui_binding_attach(void)
                  "두둑 추가로 저장 · B번호를 눌러 선택");
     // 생성 UI에 driver_detail_reset_button이 추가되면 detail_reset_event를 연결한다.
     // 현재는 고정 좌표의 임시 LVGL 버튼을 생성하지 않는다.
+    /* 시작 화면: 빌드된 Git 커밋·RC 번호를 EEZ 변수에 한 번 연결한다. */
+    set_string(FLOW_GLOBAL_VARIABLE_FW_VERSION, s_fw_version_text,
+               sizeof(s_fw_version_text), 0x0701f001U, DAJILOG_FW_VERSION);
+    ESP_LOGI(TAG, "firmware version: %s", s_fw_version_text);
     select_driver(0U);
     render_latest_dashboard();
     render_manual_target(true);

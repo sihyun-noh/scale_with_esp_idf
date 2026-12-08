@@ -1,0 +1,26 @@
+# Git 커밋과 작업 트리 상태를 매 빌드마다 펌웨어 식별자로 만든다.
+execute_process(
+    COMMAND git -C "${PROJECT_ROOT}" rev-parse --short=8 HEAD
+    OUTPUT_VARIABLE GIT_HASH OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE GIT_RESULT ERROR_QUIET)
+if(NOT GIT_RESULT EQUAL 0 OR GIT_HASH STREQUAL "")
+    set(GIT_HASH "unknown")
+endif()
+execute_process(
+    COMMAND git -C "${PROJECT_ROOT}" status --porcelain --untracked-files=normal
+    OUTPUT_VARIABLE GIT_CHANGES OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE STATUS_RESULT ERROR_QUIET)
+if(STATUS_RESULT EQUAL 0 AND NOT GIT_CHANGES STREQUAL "")
+    set(DIRTY_SUFFIX "-dirty")
+else()
+    set(DIRTY_SUFFIX "")
+endif()
+set(FW_VERSION "DJ-SIBI-${RC}-g${GIT_HASH}${DIRTY_SUFFIX}")
+set(HEADER_CONTENT "#pragma once\n#define DAJILOG_FW_VERSION \"${FW_VERSION}\"\n")
+if(EXISTS "${OUTPUT}")
+    file(READ "${OUTPUT}" CURRENT_CONTENT)
+endif()
+if(NOT DEFINED CURRENT_CONTENT OR NOT CURRENT_CONTENT STREQUAL HEADER_CONTENT)
+    file(WRITE "${OUTPUT}" "${HEADER_CONTENT}")
+endif()
+message(STATUS "Firmware version: ${FW_VERSION}")
