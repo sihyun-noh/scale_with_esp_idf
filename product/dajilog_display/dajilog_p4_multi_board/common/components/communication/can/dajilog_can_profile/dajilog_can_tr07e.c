@@ -21,7 +21,7 @@ esp_err_t dajilog_tr07e_decode_measurement(const dajilog_can_frame_t *f, void *o
   uint16_t speed = ((uint16_t)f->data[0] << 4U) | ((uint16_t)f->data[1] >> 4U);
   uint16_t rcs = (((uint16_t)f->data[1] & 0x0fU) << 8U) | f->data[2];
   dajilog_tr07e_measurement_t *m = output;
-  m->speed_mps = (float)speed * 0.01f;
+  m->speed_kmh = (float)speed * 0.01f;
   m->rcs_dbm = rcs;
   m->reverse = (f->data[3] & 1U) != 0U;
   return ESP_OK;

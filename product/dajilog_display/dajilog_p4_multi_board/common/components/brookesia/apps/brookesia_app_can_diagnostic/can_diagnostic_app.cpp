@@ -79,9 +79,9 @@ class CanDiagnosticApp : public phone::App {
     if (dajilog_can_device_manager_count() > 0 && dajilog_can_device_manager_get(0, &cfg, &state) == ESP_OK) {
       const auto* m = reinterpret_cast<const dajilog_tr07e_measurement_t*>(state.decoded);
       snprintf(text + n, sizeof(text) - (size_t)n,
-               "%s [%s]\nID: 0x%03lX  Frames: %lu\nSpeed: %.2f m/s\nRCS: %u dBm\nDirection: %s", cfg->display_name,
+               "%s [%s]\nID: 0x%03lX  Frames: %lu\nSpeed: %.2f km/h\nRCS: %u dBm\nDirection: %s", cfg->display_name,
                state.online ? "ONLINE" : "OFFLINE", (unsigned long)cfg->status_id, (unsigned long)state.rx_count,
-               (double)m->speed_mps, m->rcs_dbm, m->reverse ? "Reverse" : "Forward");
+               (double)m->speed_kmh, m->rcs_dbm, m->reverse ? "Reverse" : "Forward");
     }
     lv_label_set_text(status_, text);
   }

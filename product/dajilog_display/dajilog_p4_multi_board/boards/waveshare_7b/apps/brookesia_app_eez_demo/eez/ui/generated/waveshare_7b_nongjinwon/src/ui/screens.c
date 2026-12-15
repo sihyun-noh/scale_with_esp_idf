@@ -9924,13 +9924,13 @@ void create_screen_run_countdown() {
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.run_countdown_description = obj;
             lv_obj_set_pos(obj, 252, 205);
-            lv_obj_set_size(obj, 520, 30);
+            lv_obj_set_size(obj, 520, 48);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xd9e0e6), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "초 후 D1·D2 모터가 동작합니다");
+            lv_label_set_text(obj, "");
         }
         {
             // run_countdown_summary_panel
@@ -9950,26 +9950,26 @@ void create_screen_run_countdown() {
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.run_countdown_d1_summary = obj;
             lv_obj_set_pos(obj, 266, 273);
-            lv_obj_set_size(obj, 492, 26);
+            lv_obj_set_size(obj, 492, 32);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "D1   AUTO     S1     target 18.5 rpm");
+            lv_label_set_text(obj, "");
         }
         {
             // run_countdown_d2_summary
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.run_countdown_d2_summary = obj;
             lv_obj_set_pos(obj, 266, 309);
-            lv_obj_set_size(obj, 492, 26);
+            lv_obj_set_size(obj, 492, 32);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_align(obj, LV_TEXT_ALIGN_LEFT, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_bg_opa(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_label_set_text_static(obj, "D2   MANUAL          target 12.0 rpm");
+            lv_label_set_text(obj, "");
         }
         {
             // run_countdown_stop_button
@@ -10015,6 +10015,33 @@ void tick_screen_run_countdown() {
         if (strcmp(new_val, cur_val) != 0) {
             tick_value_change_obj = objects.run_countdown_value;
             lv_label_set_text(objects.run_countdown_value, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 5, 3, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.run_countdown_description);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.run_countdown_description;
+            lv_label_set_text(objects.run_countdown_description, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 7, 3, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.run_countdown_d1_summary);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.run_countdown_d1_summary;
+            lv_label_set_text(objects.run_countdown_d1_summary, new_val);
+            tick_value_change_obj = NULL;
+        }
+    }
+    {
+        const char *new_val = evalTextProperty(flowState, 8, 3, "Failed to evaluate Text in Label widget");
+        const char *cur_val = lv_label_get_text(objects.run_countdown_d2_summary);
+        if (strcmp(new_val, cur_val) != 0) {
+            tick_value_change_obj = objects.run_countdown_d2_summary;
+            lv_label_set_text(objects.run_countdown_d2_summary, new_val);
             tick_value_change_obj = NULL;
         }
     }
@@ -14423,8 +14450,8 @@ void create_screen_calibration_select() {
             // calibration_select_zone
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.calibration_select_zone = obj;
-            lv_obj_set_pos(obj, 760, 16);
-            lv_obj_set_size(obj, 240, 32);
+            lv_obj_set_pos(obj, 693, 16);
+            lv_obj_set_size(obj, 307, 32);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xedf3f7), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -14509,8 +14536,8 @@ void create_screen_calibration_select() {
             // calibration_select_context
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.calibration_select_context = obj;
-            lv_obj_set_pos(obj, 713, 84);
-            lv_obj_set_size(obj, 285, 30);
+            lv_obj_set_pos(obj, 713, 78);
+            lv_obj_set_size(obj, 285, 44);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xedf3f7), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -14945,8 +14972,8 @@ void create_screen_calibration_select() {
             // calibration_result_status
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.calibration_result_status = obj;
-            lv_obj_set_pos(obj, 414, 84);
-            lv_obj_set_size(obj, 287, 24);
+            lv_obj_set_pos(obj, 414, 78);
+            lv_obj_set_size(obj, 299, 53);
             lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE|LV_OBJ_FLAG_SCROLL_CHAIN_HOR|LV_OBJ_FLAG_SCROLL_CHAIN_VER|LV_OBJ_FLAG_SCROLL_ELASTIC|LV_OBJ_FLAG_SCROLL_MOMENTUM|LV_OBJ_FLAG_SCROLL_WITH_ARROW);
             lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr16, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xedf3f7), LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -18133,6 +18160,8 @@ void create_screen_manual_target() {
                     lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_INDICATOR | LV_STATE_DEFAULT);
                 }
                 {
                     // manual_surface_lot
@@ -18349,6 +18378,8 @@ void create_screen_manual_target() {
                     lv_obj_set_style_pad_bottom(obj, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &ui_font_maru_buri_regular_kr20, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_20, LV_PART_INDICATOR | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0xeef5fa), LV_PART_INDICATOR | LV_STATE_DEFAULT);
                 }
                 {
                     // manual_subsurface_lot

@@ -14,7 +14,7 @@ typedef struct {
   uint8_t power_limit, angle;
 } dajilog_tr07e_config_t;
 typedef struct {
-  float speed_mps;
+  float speed_kmh; /* CAN speed field: 0.01 km/h per count. */
   uint16_t rcs_dbm;
   bool reverse;
 } dajilog_tr07e_measurement_t;

@@ -356,6 +356,8 @@ static esp_err_t product_get_run_readiness(dajilog_run_readiness_t *result,
                          (selected_1 && live.drivers[1].mode == 1);
   const bool manual_mode = !auto_mode && (selected_0 || selected_1);
   result->auto_mode = auto_mode;
+  result->driver_modes[0] = live.drivers[0].mode;
+  result->driver_modes[1] = live.drivers[1].mode;
   const bool operation_ok = live.operation_state == DAJILOG_OPERATION_READY &&
       !s_test_active && s_motor_backend_registered && (selected_0 || selected_1) &&
       (!selected_0 || live.drivers[0].mode == (auto_mode ? 1 : 2)) &&
@@ -449,6 +451,7 @@ static esp_err_t product_get_run_readiness(dajilog_run_readiness_t *result,
       "제품·처방 또는 적용 설정 확인 필요");
   const bool below_minimum = auto_mode && product_ok && moving &&
       auto_below_table_minimum(&applied, &ridges, live.vehicle.speed_kmh);
+  result->waiting_for_motion = speed_ok && (!moving || below_minimum);
   for (size_t i = 0; i < DAJILOG_MOTOR_CHANNEL_COUNT; ++i) {
     const size_t zone = i / 2U;
     if (manual_mode) {

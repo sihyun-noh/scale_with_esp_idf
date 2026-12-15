@@ -51,6 +51,8 @@ typedef struct {
 typedef struct {
     bool all_ready;
     bool auto_mode;
+    bool waiting_for_motion;
+    uint8_t driver_modes[2];
     int64_t checked_at_us;
     dajilog_run_check_item_t items[DAJILOG_RUN_CHECK_COUNT];
 } dajilog_run_readiness_t;

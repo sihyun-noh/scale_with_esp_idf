@@ -66,7 +66,7 @@ static void speed_sensor_observer(size_t index, const dajilog_can_device_config_
     const int64_t age_us = esp_timer_get_time() - state->last_update_us;
     signal_age_ms = age_us > 0 ? (uint32_t)(age_us / 1000LL) : 0;
   }
-  const float speed_kmh = state->online ? fabsf(measurement->speed_mps) * 3.6f : 0.0f;
+  const float speed_kmh = state->online ? fabsf(measurement->speed_kmh) : 0.0f;
   const esp_err_t error = dajilog_system_core_update_vehicle(speed_kmh, state->online,
                                                              state->online && measurement->reverse, signal_age_ms);
   if (error != ESP_OK) {

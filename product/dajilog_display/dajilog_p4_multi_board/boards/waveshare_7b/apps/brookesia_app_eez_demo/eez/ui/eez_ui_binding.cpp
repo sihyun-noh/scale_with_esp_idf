@@ -168,7 +168,7 @@ esp_err_t submit_setting_command(uint32_t topic);
 void submit_manual_command(uint32_t topic);
 void show_setting_result(SettingResultPhase phase, const char *title,
                          const char *message);
-bool render_run_readiness();
+bool render_run_readiness(dajilog_run_readiness_t *ready = nullptr);
 void render_manual_target(bool load_inputs);
 void render_manual_preview();
 void render_manual_setting_detail();
@@ -1923,7 +1923,7 @@ void detail_close_event(lv_event_t *event)
 }
 
 /** @brief [D-004 RUN] 제품 Controller의 판정만 EEZ 체크리스트에 표시한다. */
-bool render_run_readiness()
+bool render_run_readiness(dajilog_run_readiness_t *ready)
 {
     dajilog_run_readiness_t result = {};
     if (dajilog_system_core_get_run_readiness(&result) != ESP_OK) {
@@ -1960,7 +1960,7 @@ bool render_run_readiness()
                      std::strstr(result.items[DAJILOG_RUN_CHECK_SPEED].reason, "정차") != nullptr ?
                      "정차 확인 · RUN 후 0V 출발 대기합니다." :
                      "모든 조건이 확인됐습니다. Dashboard에서 RUN을 다시 누르세요.") :
-                 "미확인 조건을 수정한 뒤 다시 확인하세요. RUN은 Dashboard에서 시작합니다.");
+                 "미확인 조건을 수정한 뒤 Dashboard에서 RUN을 누르세요.");
     const uint32_t state_vars[DAJILOG_RUN_CHECK_COUNT] = {
         FLOW_GLOBAL_VARIABLE_RUN_READINESS_OPERATION_STATE,
         FLOW_GLOBAL_VARIABLE_RUN_READINESS_MOTOR_A_STATE,
@@ -1981,7 +1981,31 @@ bool render_run_readiness()
             eez::IntegerValue(static_cast<int32_t>(result.items[i].state)));
         setting_text(state_vars[i] + 1U, result.items[i].reason);
     }
+    if (ready != nullptr) *ready = result;
     return result.all_ready;
+}
+
+void render_run_countdown(const dajilog_run_readiness_t &result)
+{
+    static char status[96];
+    static char drivers[2][96];
+    const char *state = result.waiting_for_motion ? "출발 대기" : "운전 시작 예정";
+    set_string(FLOW_GLOBAL_VARIABLE_RUN_COUNTDOWN_START_STATUS_TEXT, status, sizeof(status),
+               0x0701f002U, result.waiting_for_motion
+                   ? "3초 후 출발 대기 · 출발 조건 확인 후 시작"
+                   : "조건 확인 후 운전 시작");
+    const uint32_t variables[] = {FLOW_GLOBAL_VARIABLE_RUN_COUNTDOWN_DRIVER_1_TEXT,
+                                  FLOW_GLOBAL_VARIABLE_RUN_COUNTDOWN_DRIVER_2_TEXT};
+    const char *names[] = {"D1 전층", "D2 지중"};
+    for (size_t i = 0; i < 2U; ++i) {
+        const auto mode = result.driver_modes[i];
+        if (mode == 0)
+            std::snprintf(drivers[i], sizeof(drivers[i]), "%s · 사용 안 함", names[i]);
+        else
+            std::snprintf(drivers[i], sizeof(drivers[i]), "%s · %s · %s",
+                          names[i], mode == 1 ? "자동 처방" : "수동 목표", state);
+        set_string(variables[i], drivers[i], sizeof(drivers[i]), 0x0701f003U + i, drivers[i]);
+    }
 }
 
 /** @brief [D-004 RUN] START 명령의 비동기 거부를 체크리스트 화면으로 되돌린다. */
@@ -1998,11 +2022,15 @@ esp_err_t submit_run_command(uint32_t topic)
 void run_event(lv_event_t *event)
 {
     if (lv_event_get_code(event) != LV_EVENT_PRESSED) return;
-    if (s_test_held || !render_run_readiness()) {
+    dajilog_run_readiness_t readiness = {};
+    if (s_test_held || !render_run_readiness(&readiness)) {
         s_run_deadline = 0;
         eez::flow::replacePageHook(SCREEN_ID_RUN_READINESS, 0, 0, 0);
         return;
     }
+    render_run_countdown(readiness);
+    set_string(FLOW_GLOBAL_VARIABLE_RUN_COUNTDOWN_TEXT, s_countdown_text,
+               sizeof(s_countdown_text), STRING_ID_MOTOR_VOLTAGE_BASE + 10, "3");
     s_run_deadline = esp_timer_get_time() + 3000000;
     eez::flow::replacePageHook(SCREEN_ID_RUN_COUNTDOWN, 0, 0, 0);
 }
