@@ -191,6 +191,40 @@ void setting_text(uint32_t variable, const char *value)
     }
 }
 
+static bool waiting_for_start(dajilog_operation_state_t state)
+{
+    return state == DAJILOG_OPERATION_WAIT_AUTO || state == DAJILOG_OPERATION_WAIT_MANUAL;
+}
+
+static bool running(dajilog_operation_state_t state)
+{
+    return state == DAJILOG_OPERATION_RUN_AUTO || state == DAJILOG_OPERATION_RUN_MANUAL;
+}
+
+// D-020: EEZ의 기존 RUN 카드만 갱신한다. STOP은 대기 중에도 별도로 처리한다.
+static void render_run_card(const dajilog_dashboard_snapshot_t &snapshot)
+{
+    auto *button = objects.dashboard_run_button;
+    if (!button) return;
+    const auto state = snapshot.operation_state;
+    const bool wait = waiting_for_start(state);
+    const bool active = running(state);
+    const bool d1 = snapshot.drivers[0].mode != 0;
+    const bool d2 = snapshot.drivers[1].mode != 0;
+    auto label = [](lv_obj_t *obj, const char *text) {
+        if (obj && std::strcmp(lv_label_get_text(obj), text) != 0)
+            lv_label_set_text_static(obj, text);
+    };
+    label(objects.dashboard_system_title, wait ? "출발 대기" : active ? "운전 중" : "RUN");
+    label(objects.work_mode_label, wait ? "조건 충족 시" : active ? "" : "3초 후 시작");
+    label(objects.work_mode_value, wait ? "자동 시작" : active ? "RUN" :
+          state == DAJILOG_OPERATION_READY ? "READY" : "--");
+    label(objects.recipe_name_label, d1 && d2 ? "D1 + D2" : d1 ? "D1" : d2 ? "D2" : "--");
+    label(objects.recipe_name_value, d1 && d2 ? "동시 운전" : d1 || d2 ? "운전" : "미선택");
+    if (wait || active) lv_obj_remove_flag(button, LV_OBJ_FLAG_CLICKABLE);
+    else lv_obj_add_flag(button, LV_OBJ_FLAG_CLICKABLE);
+}
+
 /** @brief [D-003 S1/S2 카드] 계획 준비량과 Core의 표 기준 추정 시비량을 표시한다. */
 void render_application_estimate(const dajilog_dashboard_snapshot_t &snapshot)
 {
@@ -206,8 +240,12 @@ void render_application_estimate(const dajilog_dashboard_snapshot_t &snapshot)
     const bool has_applied = dajilog_system_core_get_settings_applied(&applied) == ESP_OK;
     const bool has_ridges = dajilog_system_core_get_ridge_profiles(&ridges) == ESP_OK;
     uint8_t saved_mode = 0U;
-    const bool manual_mode = dajilog_system_core_get_saved_mode(&saved_mode) == ESP_OK &&
-                             saved_mode == 2U;
+    const bool active = running(snapshot.operation_state);
+    const bool wait = waiting_for_start(snapshot.operation_state);
+    const bool manual_mode = active || wait
+        ? snapshot.operation_state == DAJILOG_OPERATION_RUN_MANUAL ||
+          snapshot.operation_state == DAJILOG_OPERATION_WAIT_MANUAL
+        : dajilog_system_core_get_saved_mode(&saved_mode) == ESP_OK && saved_mode == 2U;
     double width = 0.0, length = 0.0;
     if (has_ridges) {
         for (uint32_t i = 0; i < ridges.count; ++i) {
@@ -249,20 +287,22 @@ void render_application_estimate(const dajilog_dashboard_snapshot_t &snapshot)
         char value[32];
         if (plan_valid) std::snprintf(value, sizeof(value), "%.2f", preparation);
         setting_text(preparation_vars[zone], plan_valid ? value : "--");
-        if (snapshot.estimate_has_value[zone]) {
+        const bool has_value = snapshot.estimate_has_value[zone] &&
+                               snapshot.estimate_manual == manual_mode;
+        if (has_value) {
             std::snprintf(value, sizeof(value), "%.3f",
                           static_cast<double>(snapshot.estimated_accum_kg[zone]));
             setting_text(accum_vars[zone], value);
         } else setting_text(accum_vars[zone], "--");
-        if (plan_valid && snapshot.estimate_has_value[zone]) {
+        if (plan_valid && has_value) {
             std::snprintf(value, sizeof(value), "%.1f",
                 100.0 * snapshot.estimated_accum_kg[zone] / preparation);
             setting_text(progress_vars[zone], value);
         } else setting_text(progress_vars[zone], "--");
-        const char *state = snapshot.operation_state == DAJILOG_OPERATION_RUN_AUTO
+        const char *state = active
             ? snapshot.estimate_valid[zone] ? "표 기준 추정" : "산출 불가"
-            : snapshot.operation_state == DAJILOG_OPERATION_WAIT_AUTO ? "출발 대기 · 0V"
-            : snapshot.estimate_has_value[zone] ? "정지" : "대기";
+            : wait ? "출발 대기 · 0V"
+            : has_value ? "정지" : "대기";
         setting_text(state_vars[zone], state);
         if (zone != static_cast<size_t>(s_selected_zone)) continue;
         if (snapshot.operation_state == DAJILOG_OPERATION_RUN_AUTO &&
@@ -273,13 +313,12 @@ void render_application_estimate(const dajilog_dashboard_snapshot_t &snapshot)
             setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_TOTAL_TARGET_TEXT, value);
         }
         setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_ESTIMATED_ACCUM_KG_TEXT,
-                     snapshot.estimate_has_value[zone] ?
+                     has_value ?
                          s_setting_text[accum_vars[zone]] : "--");
         setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_PROGRESS_PCT_TEXT,
-                     plan_valid && snapshot.estimate_has_value[zone] ?
+                     plan_valid && has_value ?
                          s_setting_text[progress_vars[zone]] : "--");
-        if (snapshot.operation_state == DAJILOG_OPERATION_RUN_AUTO &&
-            snapshot.estimate_valid[zone]) {
+        if (active && snapshot.estimate_valid[zone]) {
             std::snprintf(value, sizeof(value), "%.3f",
                           static_cast<double>(snapshot.estimated_kg_min[zone]));
             setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_ESTIMATED_RATE_KG_MIN_TEXT, value);
@@ -357,6 +396,25 @@ const char *motor_state_text(dajilog_motor_state_t state)
 }
 
 /** @brief [Dashboard] 운전·CAN·속도·모터 1~4·설정 카드 상태를 Snapshot으로 표시한다. */
+// 대시보드 목표: 정지 중 기준속도 계산값, 운전 중 채널별 목표 합계.
+double s_dashboard_auto_preview[2] = {};
+
+void render_dashboard_auto_target(size_t zone, const dajilog_dashboard_snapshot_t *live)
+{
+    const uint32_t vars[] = {FLOW_GLOBAL_VARIABLE_SURFACE_TARGET_KG_MIN_TEXT,
+                            FLOW_GLOBAL_VARIABLE_SUBSURFACE_TARGET_KG_MIN_TEXT};
+    char text[24] = "--";
+    if (live && live->drivers[zone].mode == 1 &&
+        live->operation_state == DAJILOG_OPERATION_RUN_AUTO) {
+        std::snprintf(text, sizeof(text), "%.3f",
+            static_cast<double>(live->motors[zone * 2U].target_kg_min +
+                                live->motors[zone * 2U + 1U].target_kg_min));
+    } else if (s_dashboard_auto_preview[zone] > 0.0) {
+        std::snprintf(text, sizeof(text), "%.3f", s_dashboard_auto_preview[zone]);
+    }
+    setting_text(vars[zone], text);
+}
+
 void render_dashboard(const dajilog_dashboard_snapshot_t &snapshot)
 {
     /* [D-001] UI는 System Task가 보존한 자동 정지 원인과 출력 확인만 표시한다. */
@@ -523,6 +581,7 @@ void render_dashboard(const dajilog_dashboard_snapshot_t &snapshot)
                    STRING_ID_DASHBOARD_BASE + 30 + i * 4,
                    motor.state == DAJILOG_MOTOR_OFFLINE ? "OFFLINE" : "READY");
         const bool manual_zone = manual_saved_selected;
+        if (!manual_zone) render_dashboard_auto_target(i, &snapshot);
         set_string(setting_name_vars[i], s_setting_name_text[i],
                    sizeof(s_setting_name_text[i]),
                    STRING_ID_DASHBOARD_BASE + 31 + i * 4,
@@ -579,6 +638,7 @@ void render_dashboard(const dajilog_dashboard_snapshot_t &snapshot)
                        ? "출발 대기 · 0V" :
                    "출력 중");
     }
+    render_run_card(snapshot);
     render_application_estimate(snapshot);
     render_detail_voltage();
 }
@@ -589,6 +649,7 @@ struct CalibrationPreview {
     uint32_t expected_g_min[2];
     uint16_t voltage_decivolt[2];
     bool table_found[2];
+    bool unmeasured;
     bool in_range[2];
 };
 
@@ -624,6 +685,9 @@ CalibrationPreview calculate_calibration_preview(
                        channel, product, "", &table, 1U) == 0U ||
                    !table.approved) continue;
         preview.table_found[i] = true;
+#ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
+        preview.unmeasured |= !table.measured;
+#endif
         preview.in_range[i] = flow_valid && dajilog_calibration_catalog_preview_voltage(
             channel, table.table_id, table.revision, preview.target_g_min[i],
             &preview.voltage_decivolt[i], &preview.expected_g_min[i]) == ESP_OK;
@@ -735,21 +799,9 @@ void render_auto_setting_views(bool include_detail)
                       zone.lot[0] ? " / " : "", zone.lot);
         setting_text(product_vars[i], label);
         const CalibrationPreview preview = calculate_calibration_preview(draft, i);
-        if (preview.total_kg_min > 0.0) {
-            std::snprintf(label, sizeof(label), "%.2f", preview.total_kg_min);
-        setting_text(target_vars[i], label);
-        } else setting_text(target_vars[i], "--");
-        if (has_live && live.operation_state == DAJILOG_OPERATION_RUN_AUTO &&
-            live.drivers[i].mode == 1) {
-            std::snprintf(label, sizeof(label), "%.3f",
-                static_cast<double>(live.motors[i * 2U].target_kg_min +
-                                    live.motors[i * 2U + 1U].target_kg_min));
-            setting_text(target_vars[i], label);
-        }
-        if (stopped_at_zero && active && live.drivers[i].mode == 1) {
-            std::snprintf(label, sizeof(label), "0.000");
-            setting_text(target_vars[i], label);
-        }
+        s_dashboard_auto_preview[i] = active
+            ? calculate_calibration_preview(applied, i).total_kg_min : preview.total_kg_min;
+        render_dashboard_auto_target(i, has_live ? &live : nullptr);
         setting_text(table_vars[i], preview.table_found[0] && preview.table_found[1]
                                        ? (stopped_at_zero ? "정차 · 표 연결" : "계산용 표 연결")
                                        : "배출량표 없음");
@@ -760,11 +812,7 @@ void render_auto_setting_views(bool include_detail)
                      zone.name[0] ? zone.name : "미설정");
         setting_text(i == 0 ? FLOW_GLOBAL_VARIABLE_SETTING_1_TARGET_KG_MIN_TEXT :
                               FLOW_GLOBAL_VARIABLE_SETTING_2_TARGET_KG_MIN_TEXT,
-                     (has_live && live.operation_state == DAJILOG_OPERATION_RUN_AUTO &&
-                      live.drivers[i].mode == 1) ||
-                     (stopped_at_zero && active && live.drivers[i].mode == 1) ||
-                     preview.total_kg_min > 0.0
-                         ? label : "--");
+                     get_text(target_vars[i]));
     }
 
     if (!include_detail) return;
@@ -1009,6 +1057,10 @@ void render_auto_setting_views(bool include_detail)
             std::strcmp(table.product_code, draft.selected_product_codes[selected]) == 0 &&
             (!draft.zones[selected].lot[0] ||
              std::strcmp(table.product_lot, draft.zones[selected].lot) == 0);
+#ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
+        if (linked && !table.measured && !preview_reason[0])
+            std::snprintf(preview_reason, sizeof(preview_reason), "%c: 미측정 배출량표", channel);
+#endif
         setting_text(base, linked ? "연결됨" : binding.table_id[0] ? "연결 오류" : "선택 안 됨");
         setting_text(base + 3U, binding.table_id[0] ? binding.table_id : "--");
         std::snprintf(value, sizeof(value), "r%lu",
@@ -1051,12 +1103,15 @@ void render_auto_setting_views(bool include_detail)
     for (size_t i = 0; i < DAJILOG_MOTOR_CHANNEL_COUNT; ++i)
         can_confirm = can_confirm && draft.calibration[i].table_id[0] != '\0';
     const bool table_ready = can_confirm;
+    bool unmeasured = false;
     /* D-017: Saved 기준속도에서 한 채널이라도 표 범위 밖이면 적용을 안내하지 않는다. */
-    for (size_t i = 0; i < DAJILOG_SETTING_ZONE_COUNT && can_confirm; ++i) {
+    for (size_t i = 0; i < DAJILOG_SETTING_ZONE_COUNT && table_ready; ++i) {
         const CalibrationPreview zone_preview = calculate_calibration_preview(draft, i);
-        can_confirm = zone_preview.in_range[0] && zone_preview.in_range[1];
+        unmeasured |= zone_preview.unmeasured;
+        can_confirm = can_confirm && !unmeasured && zone_preview.in_range[0] && zone_preview.in_range[1];
     }
     setting_text(FLOW_GLOBAL_VARIABLE_SETTING_DETAIL_FOOTER_STATUS_TEXT,
+                 unmeasured ? "미측정 배출량표 · 운전 적용 불가" :
                  s_setting_status[0] ? s_setting_status :
                  can_confirm ? "A~D 표 선택·저장 완료 · 운전에 적용 가능" :
                  table_ready ? "기준속도 목표와 배출량표 범위를 확인하세요" :
@@ -1162,6 +1217,11 @@ bool build_saved_range_review(char *message, size_t capacity)
                 std::strcmp(table.product_code, saved.selected_product_codes[zone]) == 0 &&
                 (!saved.zones[zone].lot[0] ||
                  std::strcmp(table.product_lot, saved.zones[zone].lot) == 0);
+#ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
+            if (found && !table.measured)
+                std::snprintf(reason, sizeof(reason), "%c: 미측정 배출량표", channel);
+            else
+#endif
             if (!mapped)
                 std::snprintf(reason, sizeof(reason), "%c: 배출량표 재선택 필요", channel);
             else if (!flow_ok || flow.channel_target_g_min[index] == 0U)
@@ -1927,6 +1987,11 @@ bool render_run_readiness(dajilog_run_readiness_t *ready)
 {
     dajilog_run_readiness_t result = {};
     if (dajilog_system_core_get_run_readiness(&result) != ESP_OK) {
+        eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_RUN_READINESS_BUSY,
+                                     eez::BooleanValue(false));
+        setting_text(FLOW_GLOBAL_VARIABLE_RUN_READINESS_SUMMARY_TEXT,
+                     "운전 조건 조회 실패. 다시 확인하세요.");
+        ESP_LOGW(TAG, "RUN readiness query failed");
         eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_RUN_READINESS_ALL_READY,
                                      eez::BooleanValue(false));
         eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_RUN_READINESS_OPERATION_STATE,
@@ -2022,6 +2087,9 @@ esp_err_t submit_run_command(uint32_t topic)
 void run_event(lv_event_t *event)
 {
     if (lv_event_get_code(event) != LV_EVENT_PRESSED) return;
+    static dajilog_dashboard_snapshot_t current;
+    if (s_run_deadline || dajilog_system_core_get_snapshot(&current) != ESP_OK ||
+        waiting_for_start(current.operation_state) || running(current.operation_state)) return;
     dajilog_run_readiness_t readiness = {};
     if (s_test_held || !render_run_readiness(&readiness)) {
         s_run_deadline = 0;
@@ -2035,11 +2103,75 @@ void run_event(lv_event_t *event)
     eez::flow::replacePageHook(SCREEN_ID_RUN_COUNTDOWN, 0, 0, 0);
 }
 
+// 준비조건의 판정 결과는 유지하고 표시할 행만 전환한다.
+static int readiness_page;
+
+static void show_readiness_page(int page)
+{
+    auto *list = objects.run_readiness_check_list;
+    const int count = lv_obj_get_child_count(list);
+    const int pages = (count + 3) / 4;
+    if (page < 0 || page >= pages) return;
+    readiness_page = page;
+    for (int i = 0; i < count; ++i) {
+        auto *row = lv_obj_get_child(list, i);
+        if (i / 4 == page) {
+            lv_obj_set_y(row, 12 + 74 * (i % 4));
+            lv_obj_remove_flag(row, LV_OBJ_FLAG_HIDDEN);
+        } else {
+            lv_obj_add_flag(row, LV_OBJ_FLAG_HIDDEN);
+        }
+    }
+    lv_label_set_text_fmt(objects.run_readiness_page_label, "%d / %d", page + 1, pages);
+    lv_obj_set_state(objects.run_readiness_prev_button, LV_STATE_DISABLED, page == 0);
+    lv_obj_set_state(objects.run_readiness_next_button, LV_STATE_DISABLED, page == pages - 1);
+    ESP_LOGI(TAG, "RUN readiness page %d/%d", page + 1, pages);
+}
+
+static void readiness_page_event(lv_event_t *event)
+{
+    if (lv_event_get_code(event) == LV_EVENT_SCREEN_LOADED)
+        show_readiness_page(0);
+    else
+        show_readiness_page(readiness_page +
+            (lv_event_get_current_target(event) == objects.run_readiness_prev_button ? -1 : 1));
+}
+
+static void bind_readiness_pages()
+{
+    auto *screen = objects.run_readiness;
+    auto *prev = objects.run_readiness_prev_button;
+    auto *next = objects.run_readiness_next_button;
+    if (!screen || !objects.run_readiness_check_list || !prev || !next ||
+        !objects.run_readiness_page_label) return;
+
+    // D-019: EEZ 위젯을 그대로 사용하고 재연결 시 페이지 콜백만 교체한다.
+    lv_obj_remove_event_cb(screen, readiness_page_event);
+    lv_obj_remove_event_cb(prev, readiness_page_event);
+    lv_obj_remove_event_cb(next, readiness_page_event);
+    lv_obj_add_event_cb(screen, readiness_page_event, LV_EVENT_SCREEN_LOADED, nullptr);
+    lv_obj_add_event_cb(prev, readiness_page_event, LV_EVENT_CLICKED, nullptr);
+    lv_obj_add_event_cb(next, readiness_page_event, LV_EVENT_CLICKED, nullptr);
+    show_readiness_page(0);
+}
+
+/** @brief [RUN 준비 화면] 재확인 대기를 취소하고 대시보드로 돌아간다. */
+void run_readiness_close_event(lv_event_t *event)
+{
+    if (lv_event_get_code(event) != LV_EVENT_PRESSED) return;
+    ESP_LOGI(TAG, "RUN readiness close pressed");
+    s_run_recheck_deadline = 0;
+    eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_RUN_READINESS_BUSY,
+                                 eez::BooleanValue(false));
+    eez::flow::replacePageHook(SCREEN_ID_DASHBOARD, 0, 0, 0);
+}
+
 /** @brief [D-012 RUN] CAN Task의 다음 조회 결과를 기다렸다가 준비조건을 재평가한다. */
 void run_readiness_refresh_event(lv_event_t *event)
 {
     if (lv_event_get_code(event) != LV_EVENT_PRESSED) return;
     /* CAN Task가 0x72/0x7A를 주기 조회한다. UI는 직접 CAN 초기화·송신하지 않는다. */
+    ESP_LOGI(TAG, "RUN readiness refresh pressed");
     s_run_recheck_deadline = esp_timer_get_time() + 1200000;
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_RUN_READINESS_BUSY,
                                  eez::BooleanValue(true));
@@ -2268,12 +2400,13 @@ void render_manual_preview()
             static_cast<char>('A' + i), product->code, product->lot,
             candidates, DAJILOG_CALIBRATION_MAX_PROFILES) : 0U;
         const dajilog_calibration_summary_t *selected = nullptr;
+        bool unmeasured = false;
         for (size_t n = 0; n < count; ++n) {
             const auto &table = candidates[n];
-            if (!table.approved ||
 #ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
-                !table.measured ||
+            if (!table.measured) { unmeasured = true; continue; }
 #endif
+            if (!table.approved ||
                 goal < table.min_discharge_g_min || goal > table.max_discharge_g_min) continue;
             if (!selected || table.revision > selected->revision) selected = &table;
         }
@@ -2294,7 +2427,7 @@ void render_manual_preview()
         } else {
             all_valid = false;
             setting_text(step_vars[i], "--"); setting_text(voltage_vars[i], "--");
-            setting_text(table_vars[i], "제품·Lot·표 범위 확인 필요");
+            setting_text(table_vars[i], unmeasured ? "미측정 배출량표" : "제품·Lot·표 범위 확인 필요");
         }
     }
     eez::flow::setGlobalVariable(FLOW_GLOBAL_VARIABLE_MANUAL_READINESS_READY,
@@ -3287,7 +3420,7 @@ void render_calibration_selection(void)
                       static_cast<unsigned long>(candidate.max_discharge_g_min));
         setting_text(FLOW_GLOBAL_VARIABLE_CALIBRATION_CANDIDATE_RANGE_TEXT, value);
         setting_text(FLOW_GLOBAL_VARIABLE_CALIBRATION_CANDIDATE_APPROVAL_TEXT,
-                     candidate.approved ? "계산 검증용 승인" : "미승인");
+                     !candidate.measured ? "미측정 배출량표" : candidate.approved ? "실측 승인" : "미승인");
         dajilog_product_settings_snapshot_t current = {};
         const bool has_current = dajilog_system_core_get_settings_draft(&current) == ESP_OK;
         const size_t zone_index = static_cast<size_t>(s_selected_zone);
@@ -3920,6 +4053,8 @@ extern "C" bool eez_ui_binding_attach(void)
     bind_driver_event(objects.driver_detail_close_button, detail_close_event);
     bind_driver_event(objects.dashboard_run_button, run_event);
     bind_driver_event(objects.run_countdown_stop_button, stop_event);
+    bind_readiness_pages();
+    bind_driver_event(objects.run_readiness_close_button, run_readiness_close_event);
     bind_driver_event(objects.run_readiness_refresh_button, run_readiness_refresh_event);
     // Ridge actions are emitted by the generated EEZ Flow, not LVGL CLICKED.
     // Consuming one source avoids missed taps and duplicate NVS requests.

@@ -776,6 +776,11 @@ typedef struct _objects_t {
     lv_obj_t *run_readiness_close_button_label;
     lv_obj_t *run_readiness_refresh_button;
     lv_obj_t *run_readiness_refresh_button_label;
+    lv_obj_t *run_readiness_prev_button;
+    lv_obj_t *run_readiness_prev_button_label;
+    lv_obj_t *run_readiness_next_button;
+    lv_obj_t *run_readiness_next_button_label;
+    lv_obj_t *run_readiness_page_label;
     lv_obj_t *prescriptionmode_title;
     lv_obj_t *prescription_mode_applied;
     lv_obj_t *prescription_mode_0_card;

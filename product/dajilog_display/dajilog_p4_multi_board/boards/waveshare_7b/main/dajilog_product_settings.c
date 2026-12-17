@@ -1272,6 +1272,9 @@ esp_err_t dajilog_product_settings_confirm(void)
             (zones[i / 2U].lot[0] != '\0' &&
              strcmp(table.product_lot, zones[i / 2U].lot) != 0))
             return ESP_ERR_INVALID_STATE;
+#ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
+        if (!table.measured) return ESP_ERR_INVALID_STATE;
+#endif
         const uint32_t goal = targets[i / 2U].channel_target_g_min[i % 2U];
         if (goal == 0U || goal < table.min_discharge_g_min ||
             goal > table.max_discharge_g_min) return ESP_ERR_INVALID_STATE;

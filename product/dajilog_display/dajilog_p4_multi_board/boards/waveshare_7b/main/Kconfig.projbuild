@@ -52,13 +52,17 @@ menu "DAJILOG Configuration"
                 The CSV can be used for display and calculation. Unmeasured
                 points require an explicit AUTO test-output opt-in.
 
+        config DAJILOG_BENCH_BUILD
+            bool "Bench build (not for field operation)"
+            default n
+
         config DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
-            bool "Allow AUTO CAN output with unmeasured calibration (test only)"
-            depends on DAJILOG_CAN_ENABLE && DAJILOG_CALIBRATION_CSV_BUILTIN
+            bool "Allow AUTO/MANUAL CAN output with unmeasured calibration (test only)"
+            depends on DAJILOG_BENCH_BUILD && DAJILOG_CAN_ENABLE && DAJILOG_CALIBRATION_CSV_BUILTIN
             default n
             help
                 Explicit bench-test opt-in. Allows built-in UNMEASURED points
-                to drive AUTO output after all normal prechecks. Never enable
+                to drive AUTO/MANUAL output after all normal prechecks. Never enable
                 this option for field operation.
 
         config DAJILOG_SETTINGS_DEBUG_LOG

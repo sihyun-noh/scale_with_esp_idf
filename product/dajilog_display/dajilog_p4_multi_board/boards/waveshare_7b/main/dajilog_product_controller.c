@@ -124,6 +124,11 @@ static uint32_t s_estimate_applied_revision;
 static dajilog_product_settings_snapshot_t s_auto_applied;
 static dajilog_ridge_profiles_snapshot_t s_auto_ridges;
 static dajilog_manual_target_snapshot_t s_manual_run_target;
+/* D-022: 준비조건 조회가 운전 중인 표와 누적 기준을 변경하지 않도록 분리한다. */
+static dajilog_calibration_binding_t s_manual_bindings[DAJILOG_MOTOR_CHANNEL_COUNT];
+static dajilog_calibration_binding_t s_run_candidates[DAJILOG_MOTOR_CHANNEL_COUNT];
+static uint32_t s_manual_estimate_revision;
+static int64_t s_manual_output_start_us;
 
 enum {
   AUTO_STOP_SPEED = 0x3210U,
@@ -250,7 +255,9 @@ static esp_err_t auto_calculate_commands(
 /** @brief [D-013 수동 목표] A+B/C+D 합계 kg/min을 각 채널에 50:50 배분해 표 전압을 찾는다. */
 static esp_err_t manual_calculate_commands(
     const dajilog_manual_target_snapshot_t *target,
-    dajilog_motor_voltage_command_t commands[DAJILOG_MOTOR_CHANNEL_COUNT]) {
+    dajilog_motor_voltage_command_t commands[DAJILOG_MOTOR_CHANNEL_COUNT],
+    dajilog_calibration_binding_t *bindings, unsigned *unmeasured) {
+  if (bindings) memset(bindings, 0, sizeof(s_manual_bindings));
   if (target == NULL || commands == NULL || target->applied_revision == 0U)
     return ESP_ERR_INVALID_STATE;
   memset(commands, 0, sizeof(*commands) * DAJILOG_MOTOR_CHANNEL_COUNT);
@@ -274,15 +281,25 @@ static esp_err_t manual_calculate_commands(
       const dajilog_calibration_summary_t *selected = NULL;
       for (size_t n = 0; n < count; ++n) {
         const dajilog_calibration_summary_t *table = &candidates[n];
-        if (!table->approved ||
 #ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
-            !table->measured ||
+        if (!table->measured) {
+          if (unmeasured) *unmeasured |= 1U << i;
+          continue;
+        }
 #endif
+        if (!table->approved ||
             channel_g_min < table->min_discharge_g_min ||
             channel_g_min > table->max_discharge_g_min) continue;
         if (selected == NULL || table->revision > selected->revision) selected = table;
       }
       if (selected == NULL) return ESP_ERR_INVALID_STATE;
+      if (unmeasured) *unmeasured &= ~(1U << i);
+      if (bindings) {
+        if (strlen(selected->table_id) >= sizeof(bindings[i].table_id)) return ESP_ERR_INVALID_SIZE;
+        strcpy(bindings[i].table_id, selected->table_id);
+        bindings[i].revision = selected->revision;
+        bindings[i].content_hash = selected->content_hash;
+      }
       uint16_t voltage = 0;
       uint32_t expected = 0;
       if (dajilog_calibration_catalog_preview_voltage(channel, selected->table_id,
@@ -427,8 +444,9 @@ static esp_err_t product_get_run_readiness(dajilog_run_readiness_t *result,
   dajilog_motor_voltage_command_t manual_desired[DAJILOG_MOTOR_CHANNEL_COUNT] = {0};
   const bool manual_applied = manual_mode &&
       dajilog_product_settings_get_manual_applied(&manual) == ESP_OK;
+  unsigned unmeasured = 0;
   const bool manual_table_ok = manual_applied &&
-      manual_calculate_commands(&manual, manual_desired) == ESP_OK;
+      manual_calculate_commands(&manual, manual_desired, NULL, &unmeasured) == ESP_OK;
   if (manual_mode) applied_ok = manual_applied;
   readiness_item(result, DAJILOG_RUN_CHECK_APPLIED,
       !(auto_mode || manual_mode) ? DAJILOG_RUN_CHECK_NOT_APPLICABLE :
@@ -459,6 +477,7 @@ static esp_err_t product_get_run_readiness(dajilog_run_readiness_t *result,
           live.drivers[zone].mode == 0 ? DAJILOG_RUN_CHECK_NOT_APPLICABLE :
           manual_table_ok ? DAJILOG_RUN_CHECK_PASS : DAJILOG_RUN_CHECK_FAIL,
           live.drivers[zone].mode == 0 ? "채널 미사용" :
+          (unmeasured & (1U << i)) ? "미측정 배출량표" :
           manual_table_ok ? "수동 목표·배출량표 범위 확인" :
           "수동 목표·제품·Lot·배출량표 확인 필요");
       continue;
@@ -469,12 +488,12 @@ static esp_err_t product_get_run_readiness(dajilog_run_readiness_t *result,
       continue;
     }
     bool valid = false;
+    dajilog_calibration_summary_t table = {0};
     if (applied_ok && speed_ok && product_ok) {
       dajilog_zone_settings_t setting = applied.zones[zone];
       setting.reference_speed_kmh = live.vehicle.speed_kmh;
       dajilog_flow_target_t flow = {0};
       const dajilog_calibration_binding_t *binding = &applied.calibration[i];
-      dajilog_calibration_summary_t table = {0};
       uint16_t voltage = 0;
       uint32_t expected = 0;
       valid = (!moving || dajilog_flow_calculate_preview(&ridges, &setting, &flow) ==
@@ -497,10 +516,14 @@ static esp_err_t product_get_run_readiness(dajilog_run_readiness_t *result,
               &expected) == ESP_OK && voltage != 0U &&
               voltage <= DAJILOG_MOTOR_OUTPUT_DECIVOLT_MAX));
     }
+#ifndef CONFIG_DAJILOG_ALLOW_UNMEASURED_AUTO_TEST
+    if (table.table_id[0] && !table.measured) unmeasured |= 1U << i;
+#endif
     readiness_item(result, DAJILOG_RUN_CHECK_TABLE_A + i,
         valid ? DAJILOG_RUN_CHECK_PASS : DAJILOG_RUN_CHECK_FAIL,
         valid ? (moving ? "표 연결 확인 · 저속 시 0V 대기" :
                  "표 연결 확인 · 출발 후 목표 재검사") :
+        (unmeasured & (1U << i)) ? "미측정 배출량표" :
         !applied_ok ? "적용 설정·두둑 확인 필요" :
         !speed_ok ? "속도 확인 후 표 조회" :
         "배출량표·제품·Lot·목표 범위 확인 필요");
@@ -565,23 +588,27 @@ static void update_estimated_application(int64_t now_us) {
   const float minutes = (float)(delta_us > 200000 ? 200000 : delta_us) / 60000000.0f;
   xSemaphoreTake(s_snapshot_lock, portMAX_DELAY);
   for (size_t zone = 0; zone < 2U; ++zone) {
-    bool valid = s_snapshot.drivers[zone].mode == 1;
+    const bool manual = s_snapshot.operation_state == DAJILOG_OPERATION_RUN_MANUAL;
+    bool valid = s_snapshot.drivers[zone].mode == (manual ? 2 : 1);
     float rate_g_min = 0.0f;
     for (size_t local = 0; valid && local < 2U; ++local) {
       const size_t index = zone * 2U + local;
       const dajilog_motor_snapshot_t *motor = &s_snapshot.motors[index];
-      const dajilog_calibration_binding_t *binding = &s_auto_applied.calibration[index];
+      const dajilog_calibration_binding_t *binding = manual
+          ? &s_manual_bindings[index] : &s_auto_applied.calibration[index];
       dajilog_calibration_summary_t table = {0};
       float channel_g_min = 0.0f;
       valid = motor->online && motor->state != DAJILOG_MOTOR_FAULT &&
               motor->measured_voltage_valid && motor->measured_timestamp_us > 0 &&
+              (!manual || motor->measured_timestamp_us >= s_manual_output_start_us) &&
               now_us >= motor->measured_timestamp_us &&
               now_us - motor->measured_timestamp_us <= MOTOR_MEASURED_FRESH_US &&
               binding->table_id[0] != '\0' &&
               dajilog_calibration_catalog_find((char)('A' + index), binding->table_id,
                   binding->revision, &table) == ESP_OK &&
               table.approved && table.content_hash == binding->content_hash &&
-              strcmp(table.product_code, s_auto_applied.selected_product_codes[zone]) == 0 &&
+              strcmp(table.product_code, manual ? s_manual_run_target.product_codes[zone] :
+                     s_auto_applied.selected_product_codes[zone]) == 0 &&
               dajilog_calibration_catalog_estimate_rate((char)('A' + index),
                   binding->table_id, binding->revision, motor->measured_decivolt,
                   &channel_g_min) == ESP_OK;
@@ -902,6 +929,7 @@ static void process_command(const core_message_t* message) {
         break;
       }
       xSemaphoreTake(s_snapshot_lock, portMAX_DELAY);
+      s_snapshot.estimate_manual = s_snapshot.work_mode == DAJILOG_WORK_MODE_MANUAL;
       for (size_t zone = 0; zone < 2U; ++zone) {
         s_snapshot.estimated_accum_kg[zone] = 0;
         s_snapshot.estimated_kg_min[zone] = 0;
@@ -996,7 +1024,7 @@ static void process_command(const core_message_t* message) {
         if (error != ESP_OK) break;
         error = dajilog_product_settings_get_manual_applied(&s_manual_run_target);
         dajilog_motor_voltage_command_t desired[DAJILOG_MOTOR_CHANNEL_COUNT] = {0};
-        if (error == ESP_OK) error = manual_calculate_commands(&s_manual_run_target, desired);
+        if (error == ESP_OK) error = manual_calculate_commands(&s_manual_run_target, desired, s_run_candidates, NULL);
         if (error != ESP_OK) break;
         const bool waiting_for_motion = s_snapshot.vehicle.speed_kmh < 0.5f;
         if (waiting_for_motion) {
@@ -1025,6 +1053,21 @@ static void process_command(const core_message_t* message) {
           s_auto_active = true;
           s_auto_last_command_us = esp_timer_get_time();
           xSemaphoreTake(s_snapshot_lock, portMAX_DELAY);
+          const bool same_work = s_snapshot.estimate_manual &&
+              s_manual_estimate_revision == s_manual_run_target.applied_revision &&
+              memcmp(s_manual_bindings, s_run_candidates, sizeof(s_manual_bindings)) == 0;
+          for (size_t z = 0; z < DAJILOG_SETTING_ZONE_COUNT; ++z) {
+            s_snapshot.estimate_valid[z] = false;
+            s_snapshot.estimated_kg_min[z] = 0;
+            if (!same_work) {
+              s_snapshot.estimate_has_value[z] = false;
+              s_snapshot.estimated_accum_kg[z] = 0;
+            }
+          }
+          memcpy(s_manual_bindings, s_run_candidates, sizeof(s_manual_bindings));
+          s_manual_estimate_revision = s_manual_run_target.applied_revision;
+          s_manual_output_start_us = s_estimate_last_us = s_auto_last_command_us;
+          s_snapshot.estimate_manual = true;
           s_snapshot.work_mode = DAJILOG_WORK_MODE_MANUAL;
           xSemaphoreGive(s_snapshot_lock);
           set_state(waiting_for_motion ? DAJILOG_OPERATION_WAIT_MANUAL :
@@ -1087,12 +1130,13 @@ static void process_command(const core_message_t* message) {
           error = auto_calculate_commands(&s_auto_applied,
               &s_auto_ridges, s_snapshot.vehicle.speed_kmh, desired, NULL);
         if (error != ESP_OK) break;
-        const bool same_work = s_estimate_ridge_id == s_auto_ridges.selected_id &&
+        const bool same_work = !s_snapshot.estimate_manual && s_estimate_ridge_id == s_auto_ridges.selected_id &&
             s_estimate_applied_revision == s_auto_applied.applied_revision;
         s_auto_active = true;
         s_auto_last_command_us = 0;
         s_estimate_last_us = esp_timer_get_time();
         xSemaphoreTake(s_snapshot_lock, portMAX_DELAY);
+        s_snapshot.estimate_manual = false;
         s_snapshot.work_mode = DAJILOG_WORK_MODE_AUTO;
         for (size_t zone = 0; zone < 2U; ++zone) {
           s_snapshot.estimated_kg_min[zone] = 0;
@@ -1173,14 +1217,20 @@ static void system_task(void* context) {
                          "수동 출발 대기 중 모터 0V 확인 실패");
       } else if (s_snapshot.vehicle.speed_kmh >= 0.5f) {
         dajilog_motor_voltage_command_t desired[DAJILOG_MOTOR_CHANNEL_COUNT] = {0};
-        esp_err_t manual_error = manual_calculate_commands(&s_manual_run_target, desired);
+        esp_err_t manual_error = manual_calculate_commands(&s_manual_run_target, desired, s_run_candidates, NULL);
+        if (manual_error == ESP_OK &&
+            memcmp(s_manual_bindings, s_run_candidates, sizeof(s_manual_bindings)) != 0)
+          manual_error = ESP_ERR_INVALID_STATE;
         for (size_t i = 0; manual_error == ESP_OK && i < DAJILOG_MOTOR_CHANNEL_COUNT; ++i) {
           if (s_snapshot.drivers[i / 2U].mode == 2) manual_error = command_voltage(&desired[i]);
         }
         if (manual_error != ESP_OK) {
           stop = true; auto_failed = true;
           record_auto_stop(AUTO_STOP_SETTINGS, "수동 목표·배출량표 또는 전압 출력 실패");
-        } else set_state(DAJILOG_OPERATION_RUN_MANUAL);
+        } else {
+          s_manual_output_start_us = s_estimate_last_us = esp_timer_get_time();
+          set_state(DAJILOG_OPERATION_RUN_MANUAL);
+        }
       }
     }
     if (s_auto_active && !stop &&
@@ -1325,7 +1375,8 @@ static void system_task(void* context) {
       }
     }
     if (s_auto_active && !stop &&
-        s_snapshot.operation_state == DAJILOG_OPERATION_RUN_AUTO)
+        (s_snapshot.operation_state == DAJILOG_OPERATION_RUN_AUTO ||
+         s_snapshot.operation_state == DAJILOG_OPERATION_RUN_MANUAL))
       update_estimated_application(esp_timer_get_time());
     for (size_t i = 0; i < DAJILOG_MOTOR_CHANNEL_COUNT; ++i) {
       const bool active = s_test_active ? i == s_test_command.motor_index :
@@ -1450,6 +1501,13 @@ static void system_task(void* context) {
             if (dajilog_product_settings_get_manual_applied(&applied_manual) == ESP_OK) {
               xSemaphoreTake(s_snapshot_lock, portMAX_DELAY);
               for (size_t zone = 0; zone < DAJILOG_SETTING_ZONE_COUNT; ++zone) {
+                if (s_snapshot.estimate_manual &&
+                    s_manual_estimate_revision != applied_manual.applied_revision) {
+                  s_snapshot.estimate_valid[zone] = false;
+                  s_snapshot.estimate_has_value[zone] = false;
+                  s_snapshot.estimated_kg_min[zone] = 0;
+                  s_snapshot.estimated_accum_kg[zone] = 0;
+                }
                 s_snapshot.drivers[zone].mode =
                     applied_manual.target_kg_min[zone] > 0.0f ? 2 : 0;
                 ++s_snapshot.drivers[zone].revision;

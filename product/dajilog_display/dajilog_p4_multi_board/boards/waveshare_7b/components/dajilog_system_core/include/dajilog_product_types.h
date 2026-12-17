@@ -312,6 +312,7 @@ typedef struct {
     float estimated_accum_kg[2]; /* RAM value preserved across STOP/RUN until reset. */
     bool estimate_valid[2];
     bool estimate_has_value[2];
+    bool estimate_manual; /* 누적값의 출처. 운전 방식 선택과 별도로 유지한다. */
     dajilog_driver_setting_t drivers[2];
     dajilog_alarm_severity_t alarm_severity;
     uint32_t alarm_code;
